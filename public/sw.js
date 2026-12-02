@@ -9,6 +9,8 @@
  * Si más adelante queremos modo offline real, aquí irá la estrategia
  * de caché (stale-while-revalidate para estáticos, network-first para la API).
  */
+const VERSION = '2';
+
 self.addEventListener("install", () => {
   self.skipWaiting();
 });
