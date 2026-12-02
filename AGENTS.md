@@ -22,6 +22,10 @@ y targets PWA / Android (Capacitor) / Electron.
   3. El frontend sirviendo en el dominio debe tener la ruta `/enlaces` funcionando
   4. Generar el QR apuntando a `https://maikarutasdelalma.com` y guardarlo como `maika_qr.png`
 
+## Despliegue en producción
+
+Ver `DEPLOY_RAILWAY.md` para instrucciones completas de despliegue en Railway con dominio propio `maikarutasdelalma.com`.
+
 ## Verificación habitual
 
 - `npm run typecheck` (tsc -b --noEmit), `npm run lint`, `npm run build`.
