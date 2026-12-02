@@ -1,6 +1,6 @@
 import { app, ensureStorage, verificarSmtpAlArrancar } from "./app.js";
 
-const PORT = Number(process.env.PORT || 3001);
+const PORT = Number(process.env.PORT || (process.env.MAIKA_SERVE_DIST === "1" ? 3002 : 3001));
 
 ensureStorage()
   .then(async () => {
