@@ -2,8 +2,9 @@
  * Interruptores de la fase de lanzamiento (web informativa).
  *
  * `TIENDA_PUBLICA = false`: la tienda queda oculta al público (sección TIENDA
- * del menú, buscador, icono de carrito, CTA «Explorar tienda» del hero, y las
- * rutas `/tienda`, `/carrito` y `/seguimiento` muestran «Próximamente»).
+ * del menú, buscador e icono de carrito; las rutas `/tienda`, `/carrito` y
+ * `/seguimiento` muestran «Próximamente»). El CTA «Explorar tienda» del hero
+ * sigue visible y lleva a `/tienda` en modo catálogo informativo.
  *
  * `SERVICIOS_CONTRATABLES = false`: los servicios se muestran como catálogo
  * informativo — sin precios y sin botones de reserva/contratación; donde iba

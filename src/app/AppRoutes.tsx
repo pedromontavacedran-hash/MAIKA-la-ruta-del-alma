@@ -402,7 +402,7 @@ export function AppRoutes(p: AppRoutesProps) {
         visualTick={heroBannerVisualTick}
         logoCfg={heroLogoCfg}
         portalTiendaActivo={portalTiendaActivo}
-        onExplorarTienda={TIENDA_PUBLICA ? entrarTiendaDesdeHero : undefined}
+        onExplorarTienda={entrarTiendaDesdeHero}
       />
     )} />
 
