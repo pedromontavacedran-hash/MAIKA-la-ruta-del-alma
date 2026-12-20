@@ -279,8 +279,11 @@ export default function TiendaCatalogoPreview() {
   const secciones: SeccionPreview[] = ordenarCategorias([...porCategoria.keys()]).map((cat) => {
     const lista = porCategoria.get(cat) ?? [];
     /** Productos sin subcategoría primero; luego un grupo por subcategoría, en el orden del catálogo. */
-    const sinSub = lista.filter((p) => !p.subcategoriaId);
     const subs = (subcategoriasCatalogo ?? []).filter((s) => s.categoriaId === cat);
+    /** Huérfanos de subcategoría (id que ya no existe en el catálogo, p. ej. datos
+     * desincronizados en producción) caen al grupo general: nunca se pierden. */
+    const idsSubs = new Set(subs.map((s) => s.id));
+    const sinSub = lista.filter((p) => !p.subcategoriaId || !idsSubs.has(p.subcategoriaId));
     const grupos: GrupoPreview[] = [];
     /** Cabecera de marca: portada-banner.jpg en la carpeta de la primera
      * foto del grupo; si falla, la propia foto del producto. */

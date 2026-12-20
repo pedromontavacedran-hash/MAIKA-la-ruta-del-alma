@@ -70,6 +70,27 @@ async function sembrarStorageInicial() {
           if (process.env.MAIKA_QUIET !== "1") console.log(`[maika-backend] Sembrado ${f} en volumen de datos`);
         }
       }
+      // Fusiona entradas nuevas del repo en catálogos ya existentes del volumen:
+      // si el archivo ya existía de una siembra anterior, las subcategorías/categorías
+      // añadidas después al repo no llegarían nunca a producción (y los productos que
+      // cuelgan de ellas quedarían invisibles). Solo añade ids que falten; nunca
+      // sobrescribe lo que el admin haya editado.
+      for (const f of ["subcategorias.json", "categorias.json"]) {
+        try {
+          const semilla = JSON.parse(await fs.readFile(path.join(seedDir, f), "utf8"));
+          const destino = path.join(dataDir, f);
+          const actual = JSON.parse(await fs.readFile(destino, "utf8"));
+          if (!Array.isArray(semilla) || !Array.isArray(actual)) continue;
+          const ids = new Set(actual.map((s) => s?.id));
+          const nuevas = semilla.filter((s) => s?.id && !ids.has(s.id));
+          if (nuevas.length > 0) {
+            await fs.writeFile(destino, JSON.stringify([...actual, ...nuevas], null, 2), "utf8");
+            if (process.env.MAIKA_QUIET !== "1") console.log(`[maika-backend] Fusionadas ${nuevas.length} entradas nuevas en ${f}`);
+          }
+        } catch {
+          // si falta el archivo en el volumen ya lo copió el bucle anterior; cualquier otro error no es fatal
+        }
+      }
     }
   } catch (e) {
     console.error("[maika-backend] semilla de datos falló (no fatal):", e?.message || e);
