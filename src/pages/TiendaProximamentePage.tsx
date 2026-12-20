@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import BotonCerrar from "../components/BotonCerrar";
 import { CHECKOUT_CONFIG } from "@/config/checkoutConfig";
 import { PATH_BY_PAGINA } from "@/app/routing/routeMaps";
 import { MOSTRAR_CATALOGO_PROXIMAMENTE } from "@/config/lanzamiento";
@@ -16,8 +17,15 @@ const URL_WHATSAPP = `https://wa.me/${CHECKOUT_CONFIG.whatsappNumber}?text=${enc
  * informativo «Próximamente», sin precio ni acciones de compra.
  */
 export default function TiendaProximamentePage({ conCatalogo = false }: { conCatalogo?: boolean }) {
+  const navigate = useNavigate();
   return (
     <div className="inicio-page" style={{ textAlign: "center", color: "inherit" }}>
+      <BotonCerrar
+        anclaje="viewport-dcha"
+        onClick={() => navigate(PATH_BY_PAGINA.inicio)}
+        ariaLabel="Volver a la página principal"
+        title="Volver a la página principal"
+      />
       <div
         className="inicio-bloques-texto"
         style={{ maxWidth: conCatalogo ? 980 : 560, marginLeft: "auto", marginRight: "auto", paddingTop: 24 }}
