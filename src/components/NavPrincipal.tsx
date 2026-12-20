@@ -821,59 +821,6 @@ export default function NavPrincipal({
           </div>
         </div>
         )}
-        <div style={tituloSeccionMenu}>Experiencias</div>
-        <div style={{ marginBottom: 6 }}>
-          <Link
-            to={PATH_BY_PAGINA.servicios}
-            onClick={() => setInicioMenuAbierto(false)}
-            className="app-menu-item"
-            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.servicios ? 700 : itemMenuInicio.fontWeight }}
-          >
-            {iconMenuMarcador}Servicios
-          </Link>
-        </div>
-        <div style={{ marginBottom: 6 }}>
-          <Link
-            to={PATH_BY_PAGINA.horoscopos}
-            onClick={() => setInicioMenuAbierto(false)}
-            className="app-menu-item"
-            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.horoscopos ? 700 : itemMenuInicio.fontWeight }}
-          >
-            {iconMenuMarcador}Horóscopos
-          </Link>
-        </div>
-        <div>
-          <Link
-            to={PATH_BY_PAGINA.suenos}
-            onClick={() => setInicioMenuAbierto(false)}
-            className="app-menu-item"
-            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.suenos ? 700 : itemMenuInicio.fontWeight }}
-          >
-            {iconMenuMarcador}Sueños
-          </Link>
-        </div>
-
-        <div style={tituloSeccionMenu}>Rutas del Alma</div>
-        <div>
-          <Link
-            to={PATH_BY_PAGINA.rutasDelAlma}
-            onClick={() => setInicioMenuAbierto(false)}
-            className="app-menu-item"
-            style={{
-              ...itemMenuInicio,
-              textDecoration: "none",
-              color: "white",
-              fontWeight:
-                location.pathname === PATH_BY_PAGINA.rutasDelAlma || location.pathname.startsWith(`${PATH_BY_PAGINA.rutasDelAlma}/`)
-                  ? 700
-                  : itemMenuInicio.fontWeight
-            }}
-          >
-            {iconMenuMarcador}Rutas del Alma
-            <span style={lemaItemMenu}>(Encuéntrate a ti mismo)</span>
-          </Link>
-        </div>
-
         <div style={tituloSeccionMenu}>Tienda</div>
         {TIENDA_PUBLICA && (<>
         <div style={{ marginBottom: 6 }}>
@@ -939,6 +886,59 @@ export default function NavPrincipal({
             </Link>
           </div>
         )}
+
+        <div style={tituloSeccionMenu}>Experiencias</div>
+        <div style={{ marginBottom: 6 }}>
+          <Link
+            to={PATH_BY_PAGINA.servicios}
+            onClick={() => setInicioMenuAbierto(false)}
+            className="app-menu-item"
+            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.servicios ? 700 : itemMenuInicio.fontWeight }}
+          >
+            {iconMenuMarcador}Servicios
+          </Link>
+        </div>
+        <div style={{ marginBottom: 6 }}>
+          <Link
+            to={PATH_BY_PAGINA.horoscopos}
+            onClick={() => setInicioMenuAbierto(false)}
+            className="app-menu-item"
+            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.horoscopos ? 700 : itemMenuInicio.fontWeight }}
+          >
+            {iconMenuMarcador}Horóscopos
+          </Link>
+        </div>
+        <div>
+          <Link
+            to={PATH_BY_PAGINA.suenos}
+            onClick={() => setInicioMenuAbierto(false)}
+            className="app-menu-item"
+            style={{ ...itemMenuInicio, textDecoration: "none", color: "white", fontWeight: location.pathname === PATH_BY_PAGINA.suenos ? 700 : itemMenuInicio.fontWeight }}
+          >
+            {iconMenuMarcador}Sueños
+          </Link>
+        </div>
+
+        <div style={tituloSeccionMenu}>Rutas del Alma</div>
+        <div>
+          <Link
+            to={PATH_BY_PAGINA.rutasDelAlma}
+            onClick={() => setInicioMenuAbierto(false)}
+            className="app-menu-item"
+            style={{
+              ...itemMenuInicio,
+              textDecoration: "none",
+              color: "white",
+              fontWeight:
+                location.pathname === PATH_BY_PAGINA.rutasDelAlma || location.pathname.startsWith(`${PATH_BY_PAGINA.rutasDelAlma}/`)
+                  ? 700
+                  : itemMenuInicio.fontWeight
+            }}
+          >
+            {iconMenuMarcador}Rutas del Alma
+            <span style={lemaItemMenu}>(Encuéntrate a ti mismo)</span>
+          </Link>
+        </div>
 
         <div style={tituloSeccionMenu}>Sobre Maika</div>
         <div style={{ marginBottom: 6 }}>
