@@ -83,6 +83,7 @@ export type EstadoTarjeta = {
   limiteCarrito: boolean;
   prodKey: string;
   recienAnadido: boolean;
+  proximamente: boolean;
 };
 
 export function calcularEstadoTarjeta(
@@ -91,12 +92,13 @@ export function calcularEstadoTarjeta(
   anadirCarritoOkKey: string | null
 ): EstadoTarjeta {
   const enCarrito = cantidadEnCarrito(Number(prod.id));
-  const disponibles = Math.max(0, Number(prod.stock) - enCarrito);
+  const proximamente = prod.proximamente === true;
+  const disponibles = proximamente ? 0 : Math.max(0, Number(prod.stock) - enCarrito);
   const stockCatalogo = Math.max(0, Math.floor(Number(prod.stock)) || 0);
-  const limiteCarrito = disponibles === 0 && stockCatalogo > 0;
+  const limiteCarrito = !proximamente && disponibles === 0 && stockCatalogo > 0;
   const prodKey = `${prod.categoria}-${prod.id}`;
   const recienAnadido = anadirCarritoOkKey === prodKey;
-  return { enCarrito, disponibles, stockCatalogo, limiteCarrito, prodKey, recienAnadido };
+  return { enCarrito, disponibles, stockCatalogo, limiteCarrito, prodKey, recienAnadido, proximamente };
 }
 
 /** Convierte el nombre del producto en nombre de archivo: "Vela Blanca" → "vela-blanca.jpg" */

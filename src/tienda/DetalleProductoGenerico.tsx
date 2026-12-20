@@ -181,8 +181,12 @@ export function DetalleProductoGenerico({
               <strong>Advertencias:</strong> {producto.advertencias}
             </p>
           )}
-          <p style={{ color: disponibles > 0 ? THEME.goldMain : "#ff8a80", fontWeight: "bold", margin: "0 0 14px" }}>
-            {disponibles > 0 ? `${disponibles} ${disponibles === 1 ? "unidad disponible" : "unidades disponibles"}` : "Producto agotado"}
+          <p style={{ color: disponibles > 0 || producto.proximamente === true ? THEME.goldMain : "#ff8a80", fontWeight: "bold", margin: "0 0 14px" }}>
+            {producto.proximamente === true
+              ? "✨ Próximamente a la venta"
+              : disponibles > 0
+                ? `${disponibles} ${disponibles === 1 ? "unidad disponible" : "unidades disponibles"}`
+                : "Producto agotado"}
           </p>
           <button
             type="button"
@@ -202,7 +206,7 @@ export function DetalleProductoGenerico({
               fontWeight: "bold"
             }}
           >
-            {recienAnadido ? "Añadido ✓" : disponibles > 0 ? "Añadir al carrito" : "Sin existencias"}
+            {recienAnadido ? "Añadido ✓" : disponibles > 0 ? "Añadir al carrito" : producto.proximamente === true ? "Próximamente" : "Sin existencias"}
           </button>
         </div>
       </article>

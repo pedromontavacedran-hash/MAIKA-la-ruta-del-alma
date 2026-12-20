@@ -1910,6 +1910,7 @@
     "nombreTamano": 22,
     "nombreColor": "#ffffff",
     "nombreEstilo": "normal",
-    "subcategoriaId": "renovacion"
+    "subcategoriaId": "renovacion",
+    "proximamente": true
   }
 ]

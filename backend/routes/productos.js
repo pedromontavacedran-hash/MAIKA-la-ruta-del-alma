@@ -267,6 +267,8 @@ productosRouter.put("/admin/productos/:id", usuariosAccessMiddleware, async (req
     const c = Number(body.precioCosteIvaIncluido);
     if (Number.isFinite(c) && c >= 0) merged.precioCosteIvaIncluido = c;
   }
+  if (body.proximamente === true) merged.proximamente = true;
+  else if (body.proximamente === false) delete merged.proximamente;
   if (body.descuentoPorcentaje === null || body.descuentoPorcentaje === "") {
     delete merged.descuentoPorcentaje;
   } else if (body.descuentoPorcentaje !== undefined) {

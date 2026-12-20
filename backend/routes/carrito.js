@@ -38,7 +38,7 @@ carritoRouter.put("/carrito/:usuarioId", authMiddlewareCheckoutOk, async (req, r
     if (!Number.isFinite(id) || id <= 0 || cantidad <= 0) continue;
     const prod = porId.get(id);
     if (!prod) continue;
-    const stock = Math.max(0, Number(prod.stock) || 0);
+    const stock = prod.proximamente === true ? 0 : Math.max(0, Number(prod.stock) || 0);
     itemsSanos.push({
       ...it,
       id,

@@ -614,7 +614,7 @@ export default function Tienda({
           }}
         >
           {productos.map((prod) => {
-            const { enCarrito, disponibles, stockCatalogo, limiteCarrito, prodKey, recienAnadido } = calcularEstadoTarjeta(prod, cantidadEnCarrito, anadirCarritoOkKey);
+            const { enCarrito, disponibles, stockCatalogo, limiteCarrito, prodKey, recienAnadido, proximamente } = calcularEstadoTarjeta(prod, cantidadEnCarrito, anadirCarritoOkKey);
             return (
             <div
               key={prodKey}
@@ -625,7 +625,7 @@ export default function Tienda({
                 borderRadius: 13,
                 textAlign: "center",
                 background: fondoServicios,
-                opacity: disponibles === 0 ? (limiteCarrito ? 0.88 : 0.6) : 1,
+                opacity: proximamente ? 1 : disponibles === 0 ? (limiteCarrito ? 0.88 : 0.6) : 1,
                 position: "relative",
                 display: "flex",
                 flexDirection: "column",
@@ -655,8 +655,8 @@ export default function Tienda({
                     position: "absolute",
                     top: 10,
                     right: 10,
-                    background: "#ff4444",
-                    color: "white",
+                    background: proximamente ? THEME.goldMain : "#ff4444",
+                    color: proximamente ? "#1b1745" : "white",
                     padding: "5px 10px",
                     borderRadius: 15,
                     fontSize: "0.7rem",
@@ -666,7 +666,7 @@ export default function Tienda({
                     textAlign: "center"
                   }}
                 >
-                  AGOTADO
+                  {proximamente ? "PRÓXIMAMENTE" : "AGOTADO"}
                 </div>
               )}
 
@@ -756,7 +756,9 @@ export default function Tienda({
                     </div>
                   </>
                 ) : (
-                  !limiteCarrito && <span>❌ Sin stock</span>
+                  !limiteCarrito && (proximamente
+                    ? <span style={{ color: THEME.goldMain }}>✨ Próximamente a la venta</span>
+                    : <span>❌ Sin stock</span>)
                 )}
               </div>
 
@@ -791,9 +793,11 @@ export default function Tienda({
     ? "Añadido ✓"
     : disponibles > 0
       ? "Añadir al carrito"
-      : limiteCarrito
-        ? "Sin existencias"
-        : "Sin stock"}
+      : proximamente
+        ? "Próximamente"
+        : limiteCarrito
+          ? "Sin existencias"
+          : "Sin stock"}
 </button>
             </div>
             );
@@ -902,12 +906,12 @@ export default function Tienda({
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 220px))", justifyContent: "center", gap: 20 }}>
               {productosBusqueda.map((prod) => {
-                const { disponibles, limiteCarrito: limiteCarritoBusq, prodKey: prodKeyBusq, recienAnadido: recienAnadidoBusq } = calcularEstadoTarjeta(prod, cantidadEnCarrito, anadirCarritoOkKey);
+                const { disponibles, limiteCarrito: limiteCarritoBusq, prodKey: prodKeyBusq, recienAnadido: recienAnadidoBusq, proximamente: proximamenteBusq } = calcularEstadoTarjeta(prod, cantidadEnCarrito, anadirCarritoOkKey);
                 return (
                   <div
                     key={`busqueda-${prodKeyBusq}`}
                     className="tienda-tarjeta-producto"
-                    style={{ border: `2px solid ${THEME.goldMain}`, padding: 10, borderRadius: 13, textAlign: "center", background: fondoServicios, opacity: disponibles === 0 ? (limiteCarritoBusq ? 0.88 : 0.6) : 1, position: "relative", display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box" }}
+                    style={{ border: `2px solid ${THEME.goldMain}`, padding: 10, borderRadius: 13, textAlign: "center", background: fondoServicios, opacity: proximamenteBusq ? 1 : disponibles === 0 ? (limiteCarritoBusq ? 0.88 : 0.6) : 1, position: "relative", display: "flex", flexDirection: "column", height: "100%", boxSizing: "border-box" }}
                   >
                     <div style={TIENDA_THUMB_WRAP}>
                       <img
@@ -961,9 +965,11 @@ export default function Tienda({
                         ? "Añadido ✓"
                         : disponibles > 0
                           ? "Añadir al carrito"
-                          : limiteCarritoBusq
-                            ? "Sin existencias"
-                            : "Sin stock"}
+                          : proximamenteBusq
+                            ? "Próximamente"
+                            : limiteCarritoBusq
+                              ? "Sin existencias"
+                              : "Sin stock"}
                     </button>
                   </div>
                 );
@@ -989,7 +995,7 @@ export default function Tienda({
         }}>
           {masVendidos.map(({ producto: p, cantidad }) => {
             const precio = precioConDescuento(p);
-            const stock = Math.max(0, Math.floor(Number(p.stock)) || 0);
+            const stock = p.proximamente === true ? 0 : Math.max(0, Math.floor(Number(p.stock)) || 0);
             const prodKey = `${p.categoria}-${p.id}`;
             const recienAnadido = anadirCarritoOkKey === prodKey;
             return (
@@ -1087,7 +1093,7 @@ export default function Tienda({
                   transition: "background 0.32s ease, color 0.32s ease, transform 0.28s ease",
                 }}
               >
-                {recienAnadido ? "Añadido ✓" : stock ? "Añadir" : "Agotado"}
+                {recienAnadido ? "Añadido ✓" : stock ? "Añadir" : p.proximamente === true ? "Próximamente" : "Agotado"}
               </button>
             </div>
           </div>

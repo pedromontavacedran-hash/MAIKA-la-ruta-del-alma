@@ -582,6 +582,14 @@ export async function aplicarDescuentoStockPedido(pedido) {
           rollbackJson: null
         };
       }
+      if (p.proximamente === true) {
+        return {
+          ok: false,
+          code: "PRODUCTO_PROXIMAMENTE",
+          message: `«${String(p.nombre || "producto")}» aún no está a la venta (próximamente)`,
+          rollbackJson: null
+        };
+      }
       const cur = Math.max(0, Math.floor(Number(p.stock) || 0));
       if (cur < qty) {
         return {

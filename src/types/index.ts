@@ -119,6 +119,8 @@ export interface Producto {
   precio: number;
   /** Descuento en % (0-100). Si está definido, el precio de venta es precio * (1 - descuento/100). */
   descuentoPorcentaje?: number;
+  /** Producto visible en tienda pero aún no a la venta: se muestra con la etiqueta "Próximamente" y no se puede comprar. */
+  proximamente?: boolean;
   /** Precio de coste (IVA incluido). Opcional, para uso en inventario/admin. */
   precioCosteIvaIncluido?: number;
   stock: number;
