@@ -194,7 +194,7 @@ function TarjetaPreview({ item, onAmpliar, onAnadir }: { item: ItemPreview; onAm
             e.currentTarget.style.borderColor = "rgba(212, 175, 55, 0.3)";
           }}
         >
-          � Añadir al carrito
+          Añadir al carrito
         </button>
       </div>
     </article>
