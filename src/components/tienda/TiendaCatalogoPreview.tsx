@@ -211,13 +211,16 @@ function TarjetaPreview({ item, onAmpliar, onAnadir }: { item: ItemPreview; onAm
 export default function TiendaCatalogoPreview() {
   const { serviciosInicio, subcategoriasCatalogo, agregarAlCarrito } = useApp();
   const [productos, setProductos] = useState<Producto[] | null>(null);
+  const [ritualFinAno, setRitualFinAno] = useState<Producto | null>(null);
   const [cargando, setCargando] = useState(true);
   const [lightbox, setLightbox] = useState<ImagenLightbox | null>(null);
-  /** Secciones desplegables: Inciensos abierto por defecto; el clic abre/cierra. */
-  const [abiertas, setAbiertas] = useState<Set<string>>(new Set(["cat-inciensos"]));
-  /** Subgrupos (subcategorías) desplegables dentro de cada sección: abiertos por defecto;
-   * el set guarda los que el usuario ha cerrado manualmente. */
-  const [gruposCerrados, setGruposCerrados] = useState<Set<string>>(new Set());
+  /** Secciones desplegables: todas recogidas por defecto — el cliente ve primero
+   * los tres banners (Servicios, Inciensos, Colecciones) y despliega lo que quiera. */
+  const [abiertas, setAbiertas] = useState<Set<string>>(new Set());
+  /** Subgrupos (subcategorías) desplegables dentro de cada sección: RECOGIDOS por defecto,
+   * para que el cliente vea primero el índice de marcas y despliegue lo que le interese;
+   * el set guarda los que ha abierto manualmente (se reinicia en cada visita). */
+  const [gruposAbiertos, setGruposAbiertos] = useState<Set<string>>(new Set());
 
   const alternar = (set: Set<string>, id: string) => {
     const next = new Set(set);
@@ -232,7 +235,10 @@ export default function TiendaCatalogoPreview() {
       .then((list) => {
         if (!vivo) return;
         const base = list && list.length > 0 ? list : catalogoInicialPlano;
-        setProductos(base.filter((p) => p.activo !== false && !IDS_OCULTOS_PREVIEW.has(Number(p.id))));
+        /** Ritual Fin de Año (id 348): no va como producto de Colecciones — se presenta
+         * como carta dentro del desplegable "Ritual Personalizado" de Servicios. */
+        setRitualFinAno(base.find((p) => Number(p.id) === 348) ?? null);
+        setProductos(base.filter((p) => p.activo !== false && !IDS_OCULTOS_PREVIEW.has(Number(p.id)) && Number(p.id) !== 348));
       })
       .finally(() => {
         if (vivo) setCargando(false);
@@ -294,7 +300,13 @@ export default function TiendaCatalogoPreview() {
         : null;
       return [portada, primera];
     };
-    if (sinSub.length > 0) grupos.push({ id: `${cat}-general`, titulo: null, imagen: [], items: sinSub.map((p) => aItem(cat, p)) });
+    /** Los productos sin subcategoría forman un desplegable más (recogido por defecto
+     * como el resto), con nombre propio en vez de ir sueltos siempre visibles. */
+    const tituloGeneral = cat === "kits" ? "Kits" : etiquetaCategoria(cat);
+    if (sinSub.length > 0) {
+      const itemsGeneral = sinSub.map((p) => aItem(cat, p));
+      grupos.push({ id: `${cat}-general`, titulo: tituloGeneral, imagen: imagenGrupo(itemsGeneral), items: itemsGeneral });
+    }
     for (const sub of subs) {
       const items = lista.filter((p) => p.subcategoriaId === sub.id).map((p) => aItem(cat, p));
       if (items.length > 0) grupos.push({ id: `${cat}-${sub.id}`, titulo: sub.nombre, imagen: imagenGrupo(items), items });
@@ -309,20 +321,35 @@ export default function TiendaCatalogoPreview() {
       titulo: "Servicios",
       unidad: "servicio",
       imagen: CABECERA_SECCION.servicios,
-      grupos: [
-        {
-          id: "servicios-general",
-          titulo: null,
-          imagen: [],
-          items: servicios.map((s, i) => ({
+      grupos: servicios.map((s, i) => {
+        const items: ItemPreview[] = [
+          {
             key: `servicio-${i}-${s.titulo}`,
             src: s.imagen || null,
             titulo: s.titulo,
             descripcion: [s.fraseBreve, s.duracion].filter(Boolean).join(" · "),
             precio: null
-          }))
+          }
+        ];
+        /** El Ritual Fin de Año (producto 348) vive dentro del desplegable "Ritual
+         * Personalizado": es la propuesta de temporada de ese servicio. */
+        if (ritualFinAno && s.titulo.toLowerCase().includes("ritual personalizado")) {
+          items.push({
+            key: `servicio-ritualfin-${ritualFinAno.id}`,
+            src: getProductImageSrc(ritualFinAno),
+            titulo: ritualFinAno.nombre,
+            descripcion: ritualFinAno.descripcion ?? "",
+            precio: ritualFinAno.precio ?? null,
+            producto: ritualFinAno
+          });
         }
-      ],
+        return {
+          id: `servicio-${i}-${s.titulo}`,
+          titulo: s.titulo,
+          imagen: s.imagen ? [s.imagen] : [],
+          items
+        };
+      }),
       total: servicios.length
     });
   }
@@ -338,14 +365,24 @@ export default function TiendaCatalogoPreview() {
             <button
               type="button"
               aria-expanded={abierta}
-              onClick={() =>
+              onClick={() => {
+                const seCierra = abiertas.has(seccion.id);
                 setAbiertas((prev) => {
                   const next = new Set(prev);
-                  if (next.has(seccion.id)) next.delete(seccion.id);
+                  if (seCierra) next.delete(seccion.id);
                   else next.add(seccion.id);
                   return next;
-                })
-              }
+                });
+                /** Al cerrar la sección se recogen sus grupos: cada vez que se abre
+                 * muestra el índice limpio, no cómo la dejó el cliente la vez anterior. */
+                if (seCierra) {
+                  setGruposAbiertos((prev) => {
+                    const ids = new Set(seccion.grupos.map((g) => g.id));
+                    const next = new Set([...prev].filter((id) => !ids.has(id)));
+                    return next;
+                  });
+                }
+              }}
               style={{
                 display: "block",
                 width: "100%",
@@ -405,6 +442,28 @@ export default function TiendaCatalogoPreview() {
                   >
                     ▼
                   </span>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: 14,
+                      bottom: 12,
+                      padding: "5px 16px",
+                      borderRadius: 999,
+                      background: "rgba(0,0,0,0.62)",
+                      border: "1px solid rgba(212,175,55,0.65)",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      letterSpacing: 0.4,
+                      color: THEME.goldMain
+                    }}
+                  >
+                    {seccion.unidad === "servicio"
+                      ? "Explorar servicios"
+                      : seccion.id === "cat-inciensos"
+                        ? "Explorar inciensos"
+                        : "Explorar productos"}
+                  </span>
                 </span>
               ) : (
                 <span
@@ -445,14 +504,14 @@ export default function TiendaCatalogoPreview() {
             </button>
             {abierta
               ? seccion.grupos.map((grupo) => {
-                  const grupoAbierto = grupo.titulo == null || !gruposCerrados.has(grupo.id);
+                  const grupoAbierto = grupo.titulo == null || gruposAbiertos.has(grupo.id);
                   return (
                     <div key={grupo.id} style={{ marginBottom: 18 }}>
                       {grupo.titulo ? (
                         <button
                           type="button"
                           aria-expanded={grupoAbierto}
-                          onClick={() => setGruposCerrados((prev) => alternar(prev, grupo.id))}
+                          onClick={() => setGruposAbiertos((prev) => alternar(prev, grupo.id))}
                           style={{
                             display: "flex",
                             alignItems: "center",
@@ -490,9 +549,11 @@ export default function TiendaCatalogoPreview() {
                             ) : null}
                             <span>
                               {grupo.titulo}
-                              <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 400, color: "rgba(255,255,255,0.5)", textTransform: "none" }}>
-                                {grupo.items.length} {grupo.items.length === 1 ? "producto" : "productos"}
-                              </span>
+                              {!grupo.id.startsWith("servicio-") ? (
+                                <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 400, color: "rgba(255,255,255,0.5)", textTransform: "none" }}>
+                                  {grupo.items.length} {grupo.items.length === 1 ? "producto" : "productos"}
+                                </span>
+                              ) : null}
                             </span>
                           </span>
                           <span
