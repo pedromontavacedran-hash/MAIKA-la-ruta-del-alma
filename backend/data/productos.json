@@ -1897,5 +1897,19 @@
     "nombreEstilo": "normal",
     "subcategoriaId": "amuletos",
     "acabadoJoya": "plata"
+  },
+  {
+    "id": 348,
+    "categoria": "kits",
+    "nombre": "Ritual Fin de Año",
+    "precio": 14.5,
+    "stock": 10,
+    "imagen": "/tienda/kits/renovacion/ritual-fin-ano.jpg",
+    "descripcion": "Cofre ritual de cierre y apertura de ciclo: lentejas de la abundancia, arroz de la prosperidad, uvas/dulces para endulzar el año nuevo y vela blanca con llave simbólica para abrir caminos. Listo para regalar o para tu ritual de Nochevieja.",
+    "activo": true,
+    "nombreTamano": 22,
+    "nombreColor": "#ffffff",
+    "nombreEstilo": "normal",
+    "subcategoriaId": "renovacion"
   }
 ]
