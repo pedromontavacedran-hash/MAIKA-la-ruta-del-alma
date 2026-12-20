@@ -25,6 +25,12 @@ export default function TiendaProximamentePage({ conCatalogo = false }: { conCat
         onClick={() => navigate(PATH_BY_PAGINA.inicio)}
         ariaLabel="Volver a la página principal"
         title="Volver a la página principal"
+        style={{
+          background: "rgba(212, 175, 55, 0.12)",
+          border: `1px solid ${THEME.goldMain}`,
+          color: THEME.goldMain,
+          fontWeight: "bold"
+        }}
       />
       <div
         className="inicio-bloques-texto"
