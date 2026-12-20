@@ -36,3 +36,5 @@ backups/
 *.sw?
 backend/data/*.json
 !backend/data/productos.json
+!backend/data/categorias.json
+!backend/data/subcategorias.json

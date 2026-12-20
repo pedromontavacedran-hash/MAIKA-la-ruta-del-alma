@@ -1,0 +1,22 @@
+[
+  {
+    "id": "velas",
+    "nombre": "velas"
+  },
+  {
+    "id": "inciensos",
+    "nombre": "inciensos"
+  },
+  {
+    "id": "figuras",
+    "nombre": "figuras"
+  },
+  {
+    "id": "kits",
+    "nombre": "Colecciones"
+  },
+  {
+    "id": "joyas",
+    "nombre": "joyería del alma"
+  }
+]

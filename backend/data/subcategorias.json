@@ -1,0 +1,96 @@
+[
+  {
+    "id": "renovacion",
+    "categoriaId": "kits",
+    "nombre": "Renovación"
+  },
+  {
+    "id": "armonizacion",
+    "categoriaId": "kits",
+    "nombre": "Armonización"
+  },
+  {
+    "id": "amuletos",
+    "categoriaId": "kits",
+    "nombre": "Amuletos"
+  },
+  {
+    "id": "collares",
+    "categoriaId": "joyas",
+    "nombre": "Collares"
+  },
+  {
+    "id": "colgantes-amuletos",
+    "categoriaId": "joyas",
+    "nombre": "Colgantes y Amuletos"
+  },
+  {
+    "id": "pulseras",
+    "categoriaId": "joyas",
+    "nombre": "Pulseras"
+  },
+  {
+    "id": "anillos",
+    "categoriaId": "joyas",
+    "nombre": "Anillos"
+  },
+  {
+    "id": "pendientes",
+    "categoriaId": "joyas",
+    "nombre": "Pendientes"
+  },
+  {
+    "id": "ullas-organico",
+    "categoriaId": "inciensos",
+    "nombre": "ULLAS ORGANICO",
+    "imagen": "/tienda/inciensos/ullas/organico-banner.jpg"
+  },
+  {
+    "id": "la-casa-de-los-aromas",
+    "categoriaId": "inciensos",
+    "nombre": "LA CASA DE LOS AROMAS",
+    "imagen": "/tienda/inciensos/la-casa-de-los-aromas/portada-banner.jpg"
+  },
+  {
+    "id": "alaukik-90gr",
+    "categoriaId": "inciensos",
+    "nombre": "ALAUKIK 90 GRAMOS",
+    "padreSubcategoriaId": "alaukik"
+  },
+  {
+    "id": "suami-fragance-1789310643756",
+    "categoriaId": "inciensos",
+    "nombre": "SUAMI FRAGANCE",
+    "imagen": "/tienda/inciensos/suami/portada-banner.jpg"
+  },
+  {
+    "id": "inciensos-intencionado-maika",
+    "categoriaId": "inciensos",
+    "nombre": "INCIENSOS INTENCIONADO MAIKA",
+    "imagen": "/tienda/inciensos/maika-intencionado/portada-banner.jpg"
+  },
+  {
+    "id": "alaukik-30gr",
+    "categoriaId": "inciensos",
+    "nombre": "ALAUKIK 30 GRAMOS",
+    "padreSubcategoriaId": "alaukik"
+  },
+  {
+    "id": "alaukik",
+    "categoriaId": "inciensos",
+    "nombre": "ALAUKIK",
+    "imagen": "/tienda/inciensos/alaukik/portada-banner.jpg"
+  },
+  {
+    "id": "tribal-soul",
+    "categoriaId": "inciensos",
+    "nombre": "TRIBAL SOUL",
+    "imagen": "/tienda/inciensos/tribal-soul/portada-banner.jpg"
+  },
+  {
+    "id": "banjara",
+    "categoriaId": "inciensos",
+    "nombre": "BANJARA",
+    "imagen": "/tienda/inciensos/banjara/portada-banner.jpg"
+  }
+]
