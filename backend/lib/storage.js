@@ -1,7 +1,10 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
+  BACKEND_DIR,
   dataDir,
+  publicTiendaDir,
+  repoTiendaDir,
   pedidosFile,
   idempotenciaPedidosFile,
   idempotenciaPerfilFile,
@@ -39,8 +42,59 @@ const SUBCATEGORIAS_DEFAULT = [
   { id: "pendientes", categoriaId: "joyas", nombre: "Pendientes" }
 ];
 
+/**
+ * Siembra de arranque para volúmenes persistentes vacíos (Railway):
+ * - copia los `*.json` del repo (`backend/data`) que falten en `dataDir`, de modo que el catálogo
+ *   y las categorías versionadas arranquen igual que en desarrollo en vez de vacíos;
+ * - si las imágenes de tienda apuntan a un volumen (`MAIKA_TIENDA_IMAGENES_DIR`) y está vacío,
+ *   copia las del repo (`public/tienda`), base sobre la que el admin puede subir más.
+ * Nunca sobrescribe nada existente: solo rellena lo que falta la primera vez.
+ */
+async function sembrarStorageInicial() {
+  try {
+    const seedDir = path.join(BACKEND_DIR, "data");
+    if (path.resolve(seedDir) !== path.resolve(dataDir)) {
+      let entradas = [];
+      try {
+        entradas = await fs.readdir(seedDir);
+      } catch {
+        entradas = [];
+      }
+      for (const f of entradas) {
+        if (!f.endsWith(".json")) continue;
+        const destino = path.join(dataDir, f);
+        try {
+          await fs.access(destino);
+        } catch {
+          await fs.copyFile(path.join(seedDir, f), destino);
+          if (process.env.MAIKA_QUIET !== "1") console.log(`[maika-backend] Sembrado ${f} en volumen de datos`);
+        }
+      }
+    }
+  } catch (e) {
+    console.error("[maika-backend] semilla de datos falló (no fatal):", e?.message || e);
+  }
+  try {
+    if (path.resolve(publicTiendaDir) !== path.resolve(repoTiendaDir)) {
+      let vacio = false;
+      try {
+        vacio = (await fs.readdir(publicTiendaDir)).length === 0;
+      } catch {
+        vacio = true;
+      }
+      if (vacio) {
+        await fs.cp(repoTiendaDir, publicTiendaDir, { recursive: true });
+        if (process.env.MAIKA_QUIET !== "1") console.log("[maika-backend] Imágenes de tienda sembradas en volumen");
+      }
+    }
+  } catch (e) {
+    console.error("[maika-backend] semilla de imágenes falló (no fatal):", e?.message || e);
+  }
+}
+
 export async function ensureStorage() {
   await fs.mkdir(dataDir, { recursive: true });
+  await sembrarStorageInicial();
   try {
     await fs.access(pedidosFile);
   } catch {

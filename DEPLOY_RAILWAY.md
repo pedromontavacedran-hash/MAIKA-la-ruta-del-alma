@@ -32,6 +32,8 @@ En Railway → Settings → Variables, añade:
 | `NODE_ENV` | `production` | Entorno de producción |
 | `PORT` | `3001` | Puerto del backend |
 | `MAIKA_SERVE_DIST` | `1` | Importante: activa que el backend sirva el frontend estático |
+| `MAIKA_USER_DATA` | `/data` | Obligatorio con volumen: redirige `backend/data` al volumen persistente |
+| `MAIKA_TIENDA_IMAGENES_DIR` | `/data/tienda-imagenes` | Imágenes de producto persistentes (las que suba el admin no se pierden) |
 | `FRONTEND_URL` | `https://maikarutasdelalma.com` | URL del frontend |
 | `SMTP_HOST` | `smtp.gmail.com` | Servidor SMTP |
 | `SMTP_PORT` | `587` | Puerto SMTP |
@@ -41,7 +43,20 @@ En Railway → Settings → Variables, añade:
 | `OPENAI_API_KEY` | (si tienes una) | Clave de OpenAI (opcional) |
 | `DEEPSEEK_API_KEY` | (si tienes una) | Clave de DeepSeek (opcional) |
 
-### 3. Generar JWT_SECRET
+### 3. Volumen persistente (OBLIGATORIO)
+
+Los datos vivos (pedidos, usuarios, productos editados desde el admin, imágenes subidas) son
+archivos JSON e imágenes en disco: sin volumen se pierden en cada redespliegue.
+
+1. Railway → tu servicio → **Settings → Volumes → New Volume**
+2. Mount path: `/data` (tamaño mínimo, 1 GB sobra)
+3. Las variables `MAIKA_USER_DATA` y `MAIKA_TIENDA_IMAGENES_DIR` de arriba apuntan ahí
+
+En el primer arranque el backend siembra automáticamente el volumen con el catálogo del repo
+(productos, categorías e imágenes de `public/tienda`); después los datos del volumen mandan y
+nunca se sobrescriben.
+
+### 4. Generar JWT_SECRET
 
 ```bash
 openssl rand -base64 32

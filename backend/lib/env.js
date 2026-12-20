@@ -81,8 +81,14 @@ export const categoriasFile = path.join(dataDir, "categorias.json");
 export const subcategoriasFile = path.join(dataDir, "subcategorias.json");
 /** Buzón de "Sugerir una mejora" del menú: escritura solo autenticada; lectura solo admin. */
 export const sugerenciasFile = path.join(dataDir, "sugerencias.json");
-/** `public/tienda/<categoria>/[<subcategoria>/]` — fotos reales de producto, servidas por Vite en dev y bundleadas en build. */
-export const publicTiendaDir = path.join(BACKEND_DIR, "..", "public", "tienda");
+/** Carpeta de imágenes de tienda dentro del repo (despliegue): semilla de la primera ejecución. */
+export const repoTiendaDir = path.join(BACKEND_DIR, "..", "public", "tienda");
+/** `public/tienda/<categoria>/[<subcategoria>/]` — fotos reales de producto, servidas por Vite en dev y bundleadas en build.
+ *  Con `MAIKA_TIENDA_IMAGENES_DIR` apunta a un volumen persistente (p. ej. Railway) para que las
+ *  imágenes subidas desde el admin sobrevivan a redespliegues; en el primer arranque se siembra desde el repo. */
+export const publicTiendaDir = process.env.MAIKA_TIENDA_IMAGENES_DIR
+  ? path.resolve(process.env.MAIKA_TIENDA_IMAGENES_DIR)
+  : repoTiendaDir;
 /** `jti` de tokens premium con lectura profunda ya generada (permite chat con el mismo JWT hasta que caduque). */
 export const premiumSeguimientoOkFile = path.join(dataDir, "premium_jti_seguimiento_ok.json");
 export const premiumJtiLegacyUsedFile = path.join(dataDir, "premium_unlock_jtis.json");
