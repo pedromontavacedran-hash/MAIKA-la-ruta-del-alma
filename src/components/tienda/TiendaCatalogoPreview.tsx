@@ -215,8 +215,9 @@ export default function TiendaCatalogoPreview() {
   const [lightbox, setLightbox] = useState<ImagenLightbox | null>(null);
   /** Secciones desplegables: Inciensos abierto por defecto; el clic abre/cierra. */
   const [abiertas, setAbiertas] = useState<Set<string>>(new Set(["cat-inciensos"]));
-  /** Subgrupos (subcategorías) desplegables dentro de cada sección: cerrados por defecto. */
-  const [gruposAbiertos, setGruposAbiertos] = useState<Set<string>>(new Set());
+  /** Subgrupos (subcategorías) desplegables dentro de cada sección: abiertos por defecto;
+   * el set guarda los que el usuario ha cerrado manualmente. */
+  const [gruposCerrados, setGruposCerrados] = useState<Set<string>>(new Set());
 
   const alternar = (set: Set<string>, id: string) => {
     const next = new Set(set);
@@ -359,7 +360,7 @@ export default function TiendaCatalogoPreview() {
                 textAlign: "left"
               }}
             >
-              {seccion.imagen && !abierta ? (
+              {seccion.imagen ? (
                 <span
                   style={{
                     position: "relative",
@@ -441,14 +442,14 @@ export default function TiendaCatalogoPreview() {
             </button>
             {abierta
               ? seccion.grupos.map((grupo) => {
-                  const grupoAbierto = grupo.titulo == null || gruposAbiertos.has(grupo.id);
+                  const grupoAbierto = grupo.titulo == null || !gruposCerrados.has(grupo.id);
                   return (
                     <div key={grupo.id} style={{ marginBottom: 18 }}>
                       {grupo.titulo ? (
                         <button
                           type="button"
                           aria-expanded={grupoAbierto}
-                          onClick={() => setGruposAbiertos((prev) => alternar(prev, grupo.id))}
+                          onClick={() => setGruposCerrados((prev) => alternar(prev, grupo.id))}
                           style={{
                             display: "flex",
                             alignItems: "center",
