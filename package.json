@@ -6,6 +6,10 @@
   "author": "MAIKA",
   "type": "module",
   "main": "electron/main.mjs",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
   "scripts": {
     "dev": "vite",
     "app": "concurrently -k -n front,api,desk -c blue,magenta,green \"npm run dev\" \"npm run backend:dev\" \"wait-on http://127.0.0.1:5173 tcp:127.0.0.1:3001 && electron .\"",
