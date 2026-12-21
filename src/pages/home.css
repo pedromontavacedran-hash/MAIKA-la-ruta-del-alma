@@ -623,19 +623,12 @@ body.inicio-no-scroll {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid rgba(212, 175, 55, 0.85);
-  background: rgba(14, 10, 26, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  width: 48px;
+  height: 48px;
   color: #e8c96a;
   cursor: pointer;
-  box-shadow:
-    0 0 12px rgba(212, 175, 55, 0.35),
-    0 4px 14px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.75));
+  transition: transform 0.2s ease, filter 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   text-decoration: none;
   position: relative;
@@ -643,10 +636,7 @@ body.inicio-no-scroll {
 
 .hero-redes__btn:hover {
   transform: translateY(-3px);
-  border-color: rgba(232, 201, 106, 1);
-  box-shadow:
-    0 0 18px rgba(212, 175, 55, 0.55),
-    0 6px 18px rgba(0, 0, 0, 0.45);
+  filter: drop-shadow(0 0 10px rgba(232, 201, 106, 0.8)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
 }
 
 .hero-redes__icono {
