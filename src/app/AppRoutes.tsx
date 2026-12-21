@@ -23,7 +23,6 @@ import CabalaPage from "../pages/CabalaPage";
 import Nombres72Page from "../pages/Nombres72Page";
 import LegalIndexPage from "../pages/LegalIndexPage";
 import LegalDocumentPage from "../pages/LegalDocumentPage";
-import EnlacesPage from "../pages/EnlacesPage";
 import TiendaProximamentePage from "../pages/TiendaProximamentePage";
 import { TIENDA_PUBLICA } from "../config/lanzamiento";
 import { type CuponAdminEntrada } from "./routes/EditarCuponesAdminPanel";
@@ -445,7 +444,9 @@ export function AppRoutes(p: AppRoutesProps) {
 
     <Route path="/legal" element={bloqueLayoutContenido(<LegalIndexPage />)} />
     <Route path="/legal/:slug" element={bloqueLayoutContenido(<LegalDocumentPage />)} />
-    <Route path="/enlaces" element={bloqueLayoutContenido(<EnlacesPage />)} />
+    {/* /enlaces redirige a la home: la portada ya muestra los iconos de redes y la pagina
+        de 4 botones confundia a quien llegaba desde el QR de las tarjetas. */}
+    <Route path="/enlaces" element={<Navigate to="/" replace />} />
 
     {AdminRoutes({ ...p, mostrarNotificacion: sinNotificacionAdmin })}
 
