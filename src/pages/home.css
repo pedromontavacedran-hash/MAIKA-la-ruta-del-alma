@@ -657,6 +657,20 @@ body.inicio-no-scroll {
   white-space: nowrap;
 }
 
+/*
+  Móvil: la fila de enlaces va en flujo, justo debajo del arte del mandala
+  (no anclada al pie de la ventana como en escritorio).
+*/
+@media (max-width: 768px) {
+  .hero-redes {
+    position: relative;
+    left: auto;
+    transform: none;
+    bottom: auto;
+    margin: 16px auto 8px;
+  }
+}
+
 @media (max-width: 480px) {
   .hero-redes__btn {
     width: 46px;
