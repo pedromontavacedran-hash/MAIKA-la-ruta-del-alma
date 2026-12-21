@@ -34,8 +34,16 @@ export function getSmtpTransporter() {
     secure: String(process.env.SMTP_SECURE || "").trim() === "true" || port === 465,
     auth: {
       user: String(process.env.SMTP_USER || "").trim(),
-      pass: String(process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "")
+      // Sin espacios interiores: Google muestra la app password con espacios
+      // decorativos ("xxxx xxxx xxxx") y pegarla tal cual rompe el login.
+      pass: String(process.env.SMTP_PASS || "").trim().replace(/^["']|["']$/g, "").replace(/\s+/g, "")
     },
+    // Sin estos límites nodemailer puede colgar la petición minutos si la red
+    // o el servidor SMTP no responden (registro/recuperación quedaban "sin
+    // respuesta del servidor"): mejor fallar rápido y devolver emailEnviado:false.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
     ...(allowInvalidTls ? { tls: { rejectUnauthorized: false } } : {})
   });
   return smtpTransporter;
