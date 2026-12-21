@@ -1,0 +1,5 @@
+# Railway construye con NODE_ENV=production (variable de entorno global), y npm entonces
+# omite las devDependencies en la fase de instalacion -> "tsc: not found" en el build.
+# Forzamos la instalacion incluyendo dev deps: el build necesita typescript y vite.
+[phases.install]
+cmds = ["npm ci --include=dev"]
