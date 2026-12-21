@@ -3,12 +3,34 @@ import { Link } from "react-router-dom";
 import HeroParticles from "../../components/HeroParticles";
 import MaikaLogoImg from "../../components/MaikaLogoImg";
 import { iconoParaEnlace, type EnlaceConfig } from "../../config/enlaces";
+import { MarcaSvg, GloboSvg, BolsaSvg } from "../../components/heroRedesIconos";
 import { leerEnlacesConfig } from "../../services/apiEnlaces";
 import type { HeroBannerAjuste } from "../../utils/heroBannerConfig";
 import type { HeroLogoConfig } from "../../utils/heroLogoConfig";
 
 function esRutaInterna(url: string): boolean {
   return url.startsWith("/") && !url.startsWith("//");
+}
+
+function hostDeUrl(url: string): string {
+  try {
+    return new URL(url, "https://maika.local").hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+/** Icono dorado del enlace: logo de marca oficial cuando se conoce, genérico si no. */
+function IconoEnlaceHero({ enlace }: { enlace: EnlaceConfig }) {
+  const host = hostDeUrl(enlace.url);
+  const u = enlace.url.toLowerCase();
+  const size = 22;
+  if (host.includes("tiktok.")) return <MarcaSvg marca="tiktok" size={size} />;
+  if (host.includes("instagram.")) return <MarcaSvg marca="instagram" size={size} />;
+  if (host.includes("wa.me") || host.includes("whatsapp.")) return <MarcaSvg marca="whatsapp" size={size} />;
+  if (u === "/tienda" || u.startsWith("/tienda")) return <BolsaSvg size={size} />;
+  if (!esRutaInterna(enlace.url)) return <GloboSvg size={size} />;
+  return <span aria-hidden="true">{iconoParaEnlace(enlace)}</span>;
 }
 
 /** Fila de enlaces (misma config que `/enlaces`, editable en admin) anclada al pie del hero. */
@@ -32,7 +54,7 @@ function HeroRedesEnlaces() {
       {enlaces.map((e) => {
         const contenido = (
           <>
-            <span className="hero-redes__icono" aria-hidden="true">{iconoParaEnlace(e)}</span>
+            <span className="hero-redes__icono" aria-hidden="true"><IconoEnlaceHero enlace={e} /></span>
             <span className="hero-redes__etiqueta">{e.etiqueta}</span>
           </>
         );
