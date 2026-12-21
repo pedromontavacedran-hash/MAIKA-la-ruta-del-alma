@@ -97,6 +97,23 @@ export type UseAdminDisenoWebEditorParams = {
  * líneas dentro del componente) sin cambiar comportamiento — mismos hooks, mismo orden, mismas claves.
  */
 export function useAdminDisenoWebEditor({ esAdmin, accesoAdmin, mostrarNotificacion }: UseAdminDisenoWebEditorParams) {
+  /* Confirmación «Guardado ✓» para ajustes en vivo (barras de zoom/espaciado, logo):
+     se guardan al instante y en silencio; se avisa 1s después de la última modificación
+     para no machacar con un aviso por cada píxel arrastrado. */
+  const guardadoEnVivoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const confirmarGuardadoEnVivo = useCallback(() => {
+    if (guardadoEnVivoTimerRef.current) clearTimeout(guardadoEnVivoTimerRef.current);
+    guardadoEnVivoTimerRef.current = setTimeout(() => {
+      mostrarNotificacion("Guardado ✓", "exito");
+    }, 1000);
+  }, [mostrarNotificacion]);
+  useEffect(
+    () => () => {
+      if (guardadoEnVivoTimerRef.current) clearTimeout(guardadoEnVivoTimerRef.current);
+    },
+    []
+  );
+
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -569,12 +586,14 @@ export function useAdminDisenoWebEditor({ esAdmin, accesoAdmin, mostrarNotificac
       const next = { ...prev, [key]: value };
       return guardarBarraTopPedidoExitoCfg(next);
     });
+    confirmarGuardadoEnVivo();
   };
   const actualizarBarraTopPedidoExitoCfgParcial = (patch: Partial<BarraTopPedidoExitoCfg>) => {
     setBarraTopPedidoExitoCfg((prev) => {
       const next = { ...prev, ...patch };
       return guardarBarraTopPedidoExitoCfg(next);
     });
+    confirmarGuardadoEnVivo();
   };
 
   const logoPosXAlmacenado = Math.max(
@@ -821,16 +840,19 @@ export function useAdminDisenoWebEditor({ esAdmin, accesoAdmin, mostrarNotificac
   const aplicarZoomHeroBanner = (zoom: number) => {
     setHeroBannerZoom(zoom);
     guardarHeroBannerAjuste({ zoom, stretchX: heroBannerStretchX });
+    confirmarGuardadoEnVivo();
   };
   const aplicarStretchXHeroBanner = (stretchX: number) => {
     setHeroBannerStretchX(stretchX);
     guardarHeroBannerAjuste({ zoom: heroBannerZoom, stretchX });
+    confirmarGuardadoEnVivo();
   };
   const aplicarCtaOffsetHeroBanner = (ctaOffset: number) => {
     setHeroBannerCtaOffset(ctaOffset);
     /* Misma pestaña: refuerzo inmediato en `html` (además `guardarHeroBannerAjuste` ya aplica). */
     aplicarHeroCtaOffsetCss(ctaOffset);
     guardarHeroBannerAjuste({ ctaOffset });
+    confirmarGuardadoEnVivo();
   };
 
   const subirHeroBanner = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -897,6 +919,7 @@ export function useAdminDisenoWebEditor({ esAdmin, accesoAdmin, mostrarNotificac
         const optimizado = await comprimirDataUrlHeroSiHaceFalta(dataUrl);
         setHeroLogoEdicion((prev) => guardarHeroLogoConfig({ ...prev, heroLogoUrl: optimizado }));
         setHeroLogoNombreArchivo(file.name);
+        mostrarNotificacion("Logo del hero guardado ✓", "exito");
       })();
     };
     reader.onerror = () => mostrarNotificacion("No se pudo leer el logo del hero", "error");
@@ -921,6 +944,7 @@ export function useAdminDisenoWebEditor({ esAdmin, accesoAdmin, mostrarNotificac
   /** Persiste en LS y dispara evento para vista previa en inicio sin pulsar «Aplicar cambios». */
   const persistirHeroLogoEnVivo = (patch: Partial<HeroLogoConfig>) => {
     setHeroLogoEdicion((prev) => guardarHeroLogoConfig({ ...prev, ...patch }));
+    confirmarGuardadoEnVivo();
   };
 
   const subirFondoPantalla = (e: React.ChangeEvent<HTMLInputElement>) => {

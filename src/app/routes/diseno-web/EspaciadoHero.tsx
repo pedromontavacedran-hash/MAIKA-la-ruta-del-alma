@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useAvisoGuardado } from "./useAvisoGuardado";
 import { THEME } from "../../../config";
 import {
   guardarWebLayoutPageGaps,
@@ -14,6 +15,7 @@ import {
  * Control del hueco global bajo la barra (`--app-layout-top-offset` → `--app-topbar-stack`).
  */
 export default function EspaciadoHero() {
+  const avisoGuardado = useAvisoGuardado();
   const [topOffset, setTopOffset] = useState(() =>
     typeof window !== "undefined" ? leerWebLayoutConfig().topOffset : 0
   );
@@ -39,21 +41,24 @@ export default function EspaciadoHero() {
     const n = Number(e.target.value);
     const next = guardarWebLayoutTopOffset(n);
     setTopOffset(next.topOffset);
-  }, []);
+    avisoGuardado();
+  }, [avisoGuardado]);
 
   const onChangeHeaderGap = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const n = Number(e.target.value);
     const next = guardarWebLayoutPageGaps(n, pageSubheaderGap);
     setPageHeaderGap(next.pageHeaderGap ?? 12);
     setPageSubheaderGap(next.pageSubheaderGap ?? 12);
-  }, [pageSubheaderGap]);
+    avisoGuardado();
+  }, [pageSubheaderGap, avisoGuardado]);
 
   const onChangeSubheaderGap = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const n = Number(e.target.value);
     const next = guardarWebLayoutPageGaps(pageHeaderGap, n);
     setPageHeaderGap(next.pageHeaderGap ?? 12);
     setPageSubheaderGap(next.pageSubheaderGap ?? 12);
-  }, [pageHeaderGap]);
+    avisoGuardado();
+  }, [pageHeaderGap, avisoGuardado]);
 
   return (
     <div>

@@ -1,4 +1,5 @@
 import { type RefObject } from "react";
+import { useAvisoGuardado } from "./useAvisoGuardado";
 import FondoEstrellasDensidadPreview from "../../../components/admin/FondoEstrellasDensidadPreview";
 import { THEME } from "../../../config";
 import {
@@ -24,6 +25,7 @@ export interface DisenoWebFondoSectionProps {
 
 /** Sección «fondo pantalla» del panel de diseño web: capa base, estrellas, oscuridad, paleta. */
 export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }: DisenoWebFondoSectionProps) {
+  const avisoGuardado = useAvisoGuardado();
   const {
     fondoPantallaNombreArchivo,
     fondoPantallaPreviewUrl,
@@ -82,6 +84,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               type="button"
               onClick={() => {
                 guardarFondoAppCapaPreset("");
+                avisoGuardado();
                 setFondoAppCapaPreset("");
               }}
               style={{
@@ -101,6 +104,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               type="button"
               onClick={() => {
                 guardarFondoAppCapaPreset("maika-lila");
+                avisoGuardado();
                 setFondoAppCapaPreset("maika-lila");
               }}
               style={{
@@ -159,6 +163,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               const next = Math.max(FONDO_ESTRELLAS_DENSIDAD_MIN, fondoEstrellasDensidad - 10);
               setFondoEstrellasDensidad(next);
               guardarFondoEstrellasDensidad(next);
+              avisoGuardado();
             }}
             disabled={fondoEstrellasDensidad <= FONDO_ESTRELLAS_DENSIDAD_MIN}
             style={{
@@ -181,6 +186,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               const next = Math.min(FONDO_ESTRELLAS_DENSIDAD_MAX, fondoEstrellasDensidad + 10);
               setFondoEstrellasDensidad(next);
               guardarFondoEstrellasDensidad(next);
+              avisoGuardado();
             }}
             disabled={fondoEstrellasDensidad >= FONDO_ESTRELLAS_DENSIDAD_MAX}
             style={{
@@ -208,6 +214,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               const next = Math.max(FONDO_ESTRELLAS_MOVIMIENTO_MIN, fondoEstrellasMovimiento - 20);
               setFondoEstrellasMovimiento(next);
               guardarFondoEstrellasMovimiento(next);
+              avisoGuardado();
             }}
             disabled={fondoEstrellasMovimiento <= FONDO_ESTRELLAS_MOVIMIENTO_MIN}
             style={{
@@ -230,6 +237,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               const next = Math.min(FONDO_ESTRELLAS_MOVIMIENTO_MAX, fondoEstrellasMovimiento + 20);
               setFondoEstrellasMovimiento(next);
               guardarFondoEstrellasMovimiento(next);
+              avisoGuardado();
             }}
             disabled={fondoEstrellasMovimiento >= FONDO_ESTRELLAS_MOVIMIENTO_MAX}
             style={{
@@ -251,6 +259,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
             onClick={() => {
               setFondoEstrellasMovimiento(260);
               guardarFondoEstrellasMovimiento(260);
+              avisoGuardado();
             }}
             style={{
               padding: "4px 8px",
@@ -281,6 +290,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
                 onClick={() => {
                   setFondoEstrellasColor(c);
                   guardarFondoEstrellasColor(c);
+                  avisoGuardado();
                 }}
                 title={c}
                 style={{
@@ -307,6 +317,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
                 const next = e.target.value;
                 setFondoEstrellasColor(next);
                 guardarFondoEstrellasColor(next);
+                avisoGuardado();
               }}
               style={{ width: 36, height: 24, border: "none", background: "transparent", cursor: "pointer", padding: 0 }}
             />
@@ -332,6 +343,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
               const next = Number(e.target.value);
               setFondoPantallaOscuridad(next);
               guardarFondoPantallaOscuridad(next);
+              avisoGuardado();
             }}
           />
         </label>
@@ -348,6 +360,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
                 onClick={() => {
                   setFondoPantallaTono(color);
                   guardarFondoPantallaTono(color);
+                  avisoGuardado();
                 }}
                 title={color}
                 style={{
@@ -371,6 +384,7 @@ export default function DisenoWebFondoSection({ editor, checkoutAccordionRefs }:
                 const next = e.target.value;
                 setFondoPantallaTono(next);
                 guardarFondoPantallaTono(next);
+                avisoGuardado();
               }}
               style={{ width: 36, height: 24, border: "none", background: "transparent", cursor: "pointer", padding: 0 }}
             />

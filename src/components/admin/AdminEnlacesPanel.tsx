@@ -2,15 +2,10 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { THEME } from "../../config";
 import type { EnlaceConfig } from "../../config/enlaces";
 import { guardarEnlacesAdminApi, leerEnlacesConfig } from "../../services/apiEnlaces";
+import "./adminEnlaces.css";
 
 const inputStyle: CSSProperties = {
   width: "100%",
-  padding: "8px 10px",
-  borderRadius: 6,
-  border: `2px solid ${THEME.goldMain}`,
-  background: THEME.bg,
-  color: "white",
-  fontSize: 13,
   boxSizing: "border-box"
 };
 
@@ -163,6 +158,7 @@ export default function AdminEnlacesPanel({
                   maxLength={16}
                   onChange={(ev) => actualizar(idx, { icono: ev.target.value })}
                   placeholder="🛍️"
+                  className="admin-enlaces-input"
                   style={{ ...inputStyle, maxWidth: 90 }}
                 />
               </div>
@@ -174,6 +170,7 @@ export default function AdminEnlacesPanel({
                   maxLength={80}
                   onChange={(ev) => actualizar(idx, { etiqueta: ev.target.value })}
                   placeholder="Ej: Tienda online"
+                  className="admin-enlaces-input"
                   style={inputStyle}
                 />
               </div>
@@ -185,6 +182,7 @@ export default function AdminEnlacesPanel({
                   maxLength={300}
                   onChange={(ev) => actualizar(idx, { url: ev.target.value })}
                   placeholder="/tienda  o  https://…"
+                  className="admin-enlaces-input"
                   style={inputStyle}
                 />
               </div>

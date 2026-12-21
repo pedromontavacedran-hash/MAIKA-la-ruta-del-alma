@@ -1,0 +1,23 @@
+/* Campos del editor de enlaces (/admin): blindados con !important porque salían
+   renderizados en blanco (texto oscuro ilegible sobre fondo claro) en algunos navegadores. */
+.admin-enlaces-input {
+  background: #14101f !important;
+  color: #f5ead0 !important;
+  border: 1.5px solid rgba(201, 162, 74, 0.75) !important;
+  border-radius: 7px !important;
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  width: 100%;
+  box-sizing: border-box;
+  caret-color: #e8c96a;
+}
+
+.admin-enlaces-input::placeholder {
+  color: rgba(232, 201, 106, 0.45) !important;
+}
+
+.admin-enlaces-input:focus {
+  outline: none;
+  border-color: #e8c96a !important;
+  box-shadow: 0 0 0 2px rgba(232, 201, 106, 0.25);
+}
