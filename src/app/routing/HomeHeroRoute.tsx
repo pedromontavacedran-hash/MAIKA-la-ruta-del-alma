@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import HeroParticles from "../../components/HeroParticles";
 import MaikaLogoImg from "../../components/MaikaLogoImg";
@@ -24,10 +24,17 @@ function hostDeUrl(url: string): string {
 function IconoEnlaceHero({ enlace }: { enlace: EnlaceConfig }) {
   const host = hostDeUrl(enlace.url);
   const u = enlace.url.toLowerCase();
-  const size = 22;
+  const size = 27;
   if (host.includes("tiktok.")) return <MarcaSvg marca="tiktok" size={size} />;
   if (host.includes("instagram.")) return <MarcaSvg marca="instagram" size={size} />;
-  if (host.includes("wa.me") || host.includes("whatsapp.")) return <MarcaSvg marca="whatsapp" size={size} />;
+  if (host.includes("wa.me") || host.includes("whatsapp.")) {
+    /* El globo de WhatsApp lleva la colita abajo a la izquierda: se baja ~1px para alinearlo ópticamente con los demás */
+    return (
+      <span style={{ display: "inline-flex", transform: "translateY(1.5px)" }}>
+        <MarcaSvg marca="whatsapp" size={size} />
+      </span>
+    );
+  }
   if (u === "/tienda" || u.startsWith("/tienda")) return <BolsaSvg size={size} />;
   if (!esRutaInterna(enlace.url)) return <GloboSvg size={size} />;
   return <span aria-hidden="true">{iconoParaEnlace(enlace)}</span>;
@@ -36,6 +43,8 @@ function IconoEnlaceHero({ enlace }: { enlace: EnlaceConfig }) {
 /** Fila de enlaces (misma config que `/enlaces`, editable en admin) anclada al pie del hero. */
 function HeroRedesEnlaces() {
   const [enlaces, setEnlaces] = useState<EnlaceConfig[]>([]);
+  const [latidoActivo, setLatidoActivo] = useState(false);
+  const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let vivo = true;
@@ -47,10 +56,32 @@ function HeroRedesEnlaces() {
     };
   }, []);
 
+  /* El latido arranca cuando la fila entra en pantalla (en móvil queda bajo el mandala,
+     fuera de la vista inicial: si latiera al cargar, nadie lo vería). */
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el || latidoActivo) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setLatidoActivo(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          setLatidoActivo(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [enlaces, latidoActivo]);
+
   if (enlaces.length === 0) return null;
 
   return (
-    <nav className="hero-redes" aria-label="Enlaces de MAIKA">
+    <nav ref={navRef} className={latidoActivo ? "hero-redes hero-redes--latido" : "hero-redes"} aria-label="Enlaces de MAIKA">
       {enlaces.map((e) => {
         const contenido = (
           <>
