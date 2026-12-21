@@ -484,6 +484,17 @@ authRouter.post("/auth/register", registerLimiter, limiteActivacionTecnicaIpSiAp
       res.status(400).json({ error: "Debes declarar que eres mayor de 18 años" });
       return;
     }
+    /* Alta pública: nombre y apellidos + móvil son obligatorios (el móvil es la identidad
+       a la que se asocian los pedidos). El front ya lo valida; aquí se blinda en servidor. */
+    const palabrasNombre = String(nombre || "").trim().split(/\s+/).filter(Boolean);
+    if (palabrasNombre.length < 2) {
+      res.status(400).json({ error: "Escribe tu nombre y apellidos completos" });
+      return;
+    }
+    if (!/^[67]\d{8}$/.test(telNorm)) {
+      res.status(400).json({ error: "Teléfono obligatorio (móvil de 9 dígitos)" });
+      return;
+    }
     try {
       const decoded = jwt.verify(String(req.body?.verificacionToken || ""), JWT_SECRET);
       if (decoded?.scope !== "registro" || String(decoded?.email || "") !== emailNorm) {
