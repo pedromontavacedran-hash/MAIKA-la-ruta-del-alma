@@ -159,8 +159,6 @@ export async function enviarEmailResetPassword(to, resetLink, { clickHref } = {}
       "",
       `Abre este enlace: ${hrefEnEmail}`,
       "",
-      "En desarrollo: al pulsar el enlace se abrirá Google Chrome. Si queda una pestaña en blanco del correo (p. ej. Brave), ciérrala con la X.",
-      "",
       "Este enlace caduca en 15 minutos.",
       waText,
       "Si no fuiste tú, ignora este mensaje."
@@ -170,7 +168,6 @@ export async function enviarEmailResetPassword(to, resetLink, { clickHref } = {}
       <p>Has solicitado restablecer tu contraseña.</p>
       <p>Este enlace caduca en 15 minutos.</p>
       <p><a href="${safeLink}" style="color:#bfa15a;">Recuperar contraseña — MAIKA Rutas del Alma</a></p>
-      <p style="font-size:13px;color:#555;">En desarrollo, al pulsar el enlace se abrirá <strong>Google Chrome</strong> con la página de restablecimiento. Si el programa de correo deja una pestaña en blanco, ciérrala y continúa en Chrome.</p>
       ${waHtml}
       <p>Si no fuiste tú, ignora este mensaje.</p>
     `
