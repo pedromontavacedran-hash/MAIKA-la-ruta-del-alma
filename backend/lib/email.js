@@ -49,6 +49,72 @@ export function getSmtpTransporter() {
   return smtpTransporter;
 }
 
+/**
+ * Resend (HTTPS API) — canal principal en producción: Railway bloquea SMTP saliente
+ * en planes Free/Trial/Hobby, así que Gmail SMTP no es alcanzable desde allí.
+ * Si `RESEND_API_KEY` está definida, todo el correo sale por Resend; si no, se cae
+ * al transporte SMTP (desarrollo local con Gmail).
+ */
+export function resendConfigCompleta() {
+  if (smtpBloqueadoEnTests()) return false;
+  return Boolean(String(process.env.RESEND_API_KEY || "").trim());
+}
+
+function leerEmailFromResend() {
+  return (
+    String(process.env.EMAIL_FROM || "").trim() ||
+    "MAIKA · Rutas del Alma <noreply@maikarutasdelalma.com>"
+  );
+}
+
+async function enviarEmailResend({ to, subject, text, html }) {
+  const apiKey = String(process.env.RESEND_API_KEY || "").trim();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15_000);
+  try {
+    const resp = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ from: leerEmailFromResend(), to: [to], subject, text, html }),
+      signal: controller.signal
+    });
+    if (!resp.ok) {
+      const detalle = await resp.text().catch(() => "");
+       
+      console.error(`[maika-backend] Resend respondió ${resp.status}: ${detalle.slice(0, 300)}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+     
+    console.error("[maika-backend] Error llamando a Resend:", err?.message || err);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Punto único de envío: Resend si hay API key, SMTP en caso contrario. */
+export async function enviarEmail({ to, subject, text, html }) {
+  if (resendConfigCompleta()) {
+    return enviarEmailResend({ to, subject, text, html });
+  }
+  const transporter = getSmtpTransporter();
+  if (!transporter) return false;
+  const fromUser = String(process.env.SMTP_USER || "").trim();
+  try {
+    await transporter.sendMail({ from: `"MAIKA" <${fromUser}>`, to, subject, text, html });
+    return true;
+  } catch (err) {
+     
+    console.error("[maika-backend] Error enviando email por SMTP:", err?.message || err);
+    return false;
+  }
+}
+
 export function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -72,11 +138,8 @@ export function leerWhatsappUrlParaEmail() {
 }
 
 export async function enviarEmailResetPassword(to, resetLink, { clickHref } = {}) {
-  const transporter = getSmtpTransporter();
-  if (!transporter) return false;
   const toEmail = String(to || "").trim().toLowerCase();
   if (!esEmailVerificable(toEmail)) return false;
-  const fromUser = String(process.env.SMTP_USER || "").trim();
   const hrefEnEmail = String(clickHref || resetLink).trim() || resetLink;
   const safeLink = escapeHtml(hrefEnEmail);
   const waUrl = leerWhatsappUrlParaEmail();
@@ -86,8 +149,7 @@ export async function enviarEmailResetPassword(to, resetLink, { clickHref } = {}
   const waText = waUrl
     ? ["", "Si tienes cualquier problema con el enlace, contáctanos por WhatsApp:", waUrl, ""].join("\n")
     : "";
-  await transporter.sendMail({
-    from: `"MAIKA" <${fromUser}>`,
+  return enviarEmail({
     to: toEmail,
     subject: "Restablecer contraseña — MAIKA Rutas del Alma",
     text: [
@@ -113,23 +175,18 @@ export async function enviarEmailResetPassword(to, resetLink, { clickHref } = {}
       <p>Si no fuiste tú, ignora este mensaje.</p>
     `
   });
-  return true;
 }
 
 /** Código de verificación de cuenta en el registro (6 dígitos). El código solo viaja por email. */
 export async function enviarEmailCodigoRegistro(to, codigo) {
-  const transporter = getSmtpTransporter();
-  if (!transporter) return false;
   const toEmail = String(to || "").trim().toLowerCase();
   if (!esEmailVerificable(toEmail)) return false;
-  const fromUser = String(process.env.SMTP_USER || "").trim();
   const safeCodigo = escapeHtml(codigo);
   const waUrl = leerWhatsappUrlParaEmail();
   const waHtml = waUrl
     ? `<p style="font-size:13px;color:#555;">Si el código no te llega, escríbenos por <a href="${escapeHtml(waUrl)}" style="color:#bfa15a;">WhatsApp</a>.</p>`
     : "";
-  await transporter.sendMail({
-    from: `"MAIKA" <${fromUser}>`,
+  return enviarEmail({
     to: toEmail,
     subject: "Código de verificación — MAIKA Rutas del Alma",
     text: [
@@ -151,23 +208,18 @@ export async function enviarEmailCodigoRegistro(to, codigo) {
       <p>Si no solicitaste este código, ignora este mensaje.</p>
     `
   });
-  return true;
 }
 
 /** Código de «acceso rápido» en checkout (6 dígitos). El código solo viaja por email. */
 export async function enviarEmailCodigoAccesoRapido(to, codigo) {
-  const transporter = getSmtpTransporter();
-  if (!transporter) return false;
   const toEmail = String(to || "").trim().toLowerCase();
   if (!esEmailVerificable(toEmail)) return false;
-  const fromUser = String(process.env.SMTP_USER || "").trim();
   const safeCodigo = escapeHtml(codigo);
   const waUrl = leerWhatsappUrlParaEmail();
   const waHtml = waUrl
     ? `<p style="font-size:13px;color:#555;">Si el código no te llega, escríbenos por <a href="${escapeHtml(waUrl)}" style="color:#bfa15a;">WhatsApp</a>.</p>`
     : "";
-  await transporter.sendMail({
-    from: `"MAIKA" <${fromUser}>`,
+  return enviarEmail({
     to: toEmail,
     subject: "Código de acceso — MAIKA Rutas del Alma",
     text: [
@@ -189,11 +241,15 @@ export async function enviarEmailCodigoAccesoRapido(to, codigo) {
       <p>Si no solicitaste este código, ignora este mensaje.</p>
     `
   });
-  return true;
 }
 
 export async function verificarSmtpAlArrancar() {
   if (process.env.NODE_ENV === "production" || smtpBloqueadoEnTests()) return;
+  if (resendConfigCompleta()) {
+     
+    console.log("[maika-backend] Email configurado vía Resend (HTTPS).");
+    return;
+  }
   if (!smtpConfigCompleta()) {
      
     console.warn("[maika-backend] SMTP no configurado (SMTP_HOST/USER/PASS en .env). Los correos de recuperación no se enviarán.");

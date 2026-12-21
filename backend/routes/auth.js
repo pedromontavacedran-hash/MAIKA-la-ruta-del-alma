@@ -48,7 +48,7 @@ import {
   buildResetPasswordPageUrl,
   buildResetEmailClickHref
 } from "../lib/origins.js";
-import { getSmtpTransporter, enviarEmailResetPassword, enviarEmailCodigoRegistro, enviarEmailCodigoAccesoRapido } from "../lib/email.js";
+import { enviarEmail, resendConfigCompleta, smtpConfigCompleta, enviarEmailResetPassword, enviarEmailCodigoRegistro, enviarEmailCodigoAccesoRapido } from "../lib/email.js";
 import { pickUsuarioPerfilServidor } from "../utils/pickUsuarioPerfilServidor.js";
 import {
   adminLoginRateLimit,
@@ -301,11 +301,10 @@ authRouter.post("/test-email", testEmailLimiter, async (_req, res) => {
     return;
   }
 
-  const transporter = getSmtpTransporter();
-  if (!transporter) {
+  if (!resendConfigCompleta() && !smtpConfigCompleta()) {
     res.status(503).json({
-      error: "SMTP no configurado",
-      required: ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"]
+      error: "Email no configurado",
+      required: ["RESEND_API_KEY o bien SMTP_HOST+SMTP_USER+SMTP_PASS"]
     });
     return;
   }
@@ -317,21 +316,18 @@ authRouter.post("/test-email", testEmailLimiter, async (_req, res) => {
     return;
   }
 
-  try {
-    await transporter.sendMail({
-      from: `"MAIKA" <${fromUser}>`,
-      to,
-      subject: "Prueba MAIKA",
-      text: "Email funcionando correctamente desde el backend MAIKA.",
-      html: `
-        <h2>MAIKA</h2>
-        <p>Email funcionando correctamente desde el backend MAIKA.</p>
-      `
-    });
+  const enviado = await enviarEmail({
+    to,
+    subject: "Prueba MAIKA",
+    text: "Email funcionando correctamente desde el backend MAIKA.",
+    html: `
+      <h2>MAIKA</h2>
+      <p>Email funcionando correctamente desde el backend MAIKA.</p>
+    `
+  });
+  if (enviado) {
     res.json({ ok: true, to });
-  } catch (error) {
-     
-    console.error("[maika-backend] Error enviando email de prueba:", error);
+  } else {
     res.status(500).json({ error: "Error enviando email" });
   }
 });
