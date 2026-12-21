@@ -9,4 +9,4 @@ Disallow: /seguimiento
 Disallow: /reset-password
 Disallow: /contabilidad
 
-Sitemap: https://maikarutasdelalma.com/sitemap.xml
+Sitemap: https://www.maikarutasdelalma.com/sitemap.xml
