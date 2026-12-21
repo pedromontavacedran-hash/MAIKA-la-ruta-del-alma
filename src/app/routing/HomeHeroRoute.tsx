@@ -1,7 +1,54 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import HeroParticles from "../../components/HeroParticles";
 import MaikaLogoImg from "../../components/MaikaLogoImg";
+import { iconoParaEnlace, type EnlaceConfig } from "../../config/enlaces";
+import { leerEnlacesConfig } from "../../services/apiEnlaces";
 import type { HeroBannerAjuste } from "../../utils/heroBannerConfig";
 import type { HeroLogoConfig } from "../../utils/heroLogoConfig";
+
+function esRutaInterna(url: string): boolean {
+  return url.startsWith("/") && !url.startsWith("//");
+}
+
+/** Fila de enlaces (misma config que `/enlaces`, editable en admin) anclada al pie del hero. */
+function HeroRedesEnlaces() {
+  const [enlaces, setEnlaces] = useState<EnlaceConfig[]>([]);
+
+  useEffect(() => {
+    let vivo = true;
+    void leerEnlacesConfig().then((lista) => {
+      if (vivo) setEnlaces(lista.filter((e) => e.activa));
+    });
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  if (enlaces.length === 0) return null;
+
+  return (
+    <nav className="hero-redes" aria-label="Enlaces de MAIKA">
+      {enlaces.map((e) => {
+        const contenido = (
+          <>
+            <span className="hero-redes__icono" aria-hidden="true">{iconoParaEnlace(e)}</span>
+            <span className="hero-redes__etiqueta">{e.etiqueta}</span>
+          </>
+        );
+        return esRutaInterna(e.url) ? (
+          <Link key={e.id} to={e.url} className="hero-redes__btn" aria-label={e.etiqueta}>
+            {contenido}
+          </Link>
+        ) : (
+          <a key={e.id} href={e.url} className="hero-redes__btn" aria-label={e.etiqueta} target="_blank" rel="noopener noreferrer">
+            {contenido}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
 
 type HomeHeroRouteProps = {
   bannerSrc: string;
@@ -78,6 +125,7 @@ export function HomeHeroRoute({
             ) : null}
           </div>
         </div>
+        <HeroRedesEnlaces />
       </section>
       {portalTiendaActivo ? <div className="portal-tienda-overlay" aria-hidden="true" /> : null}
     </>
