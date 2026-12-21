@@ -71,7 +71,7 @@ export default function ResetPasswordPage() {
       sesionClienteLimpiarTrasRestablecerPassword();
       setMessageKind("ok");
       setMessage(
-        "Contraseña actualizada. Esta pestaña solo se puede cerrar sola en algunos casos; si sigue abierta, pasarás a Mi cuenta en un momento."
+        "Contraseña actualizada. Ya has entrado en tu cuenta desde esta pestaña — puedes cerrar la otra pestaña de MAIKA si la tienes abierta."
       );
       /** Solo las pestañas abiertas con script suelen poder cerrarse; si no, el segundo timeout hace de respaldo. */
       window.setTimeout(() => {

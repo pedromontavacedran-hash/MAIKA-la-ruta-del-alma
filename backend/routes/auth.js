@@ -866,7 +866,7 @@ authRouter.post("/auth/reset-password", resetPasswordLimiter, async (req, res) =
     }
 
     const tokenHash = hashResetToken(token);
-    const ok = await updateUsuarios(async (usuarios) => {
+    const usuarioReset = await updateUsuarios(async (usuarios) => {
       const now = Date.now();
       const idx = usuarios.findIndex((u) => {
         const expiresAt = Number(u?.resetPasswordExpiresAt || 0);
@@ -883,15 +883,20 @@ authRouter.post("/auth/reset-password", resetPasswordLimiter, async (req, res) =
         passwordTemporalExpiresAt: null,
         tokenVersion: (Number(usuarios[idx]?.tokenVersion) || 0) + 1
       };
-      return true;
+      return usuarios[idx];
     });
 
-    if (!ok) {
+    if (!usuarioReset) {
       await delayRespuestaFallida();
       res.status(400).json({ error: "Datos inválidos" });
       return;
     }
-    res.json({ message: "Contraseña actualizada" });
+    /* El enlace del correo ya acredita la identidad mejor que la propia contraseña:
+       se inicia sesión en esta misma pestaña (como Google/GitHub) y el flujo termina aquí,
+       sin obligar a teclear de nuevo ni volver a la pestaña original. */
+    const sesionToken = signClientSessionJwt(usuarioReset);
+    setClientSessionCookie(res, sesionToken);
+    res.json({ message: "Contraseña actualizada", sesionIniciada: true });
   } catch {
     res.status(500).json({ error: "Error" });
   }
