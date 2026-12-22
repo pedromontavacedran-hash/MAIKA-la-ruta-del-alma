@@ -69,6 +69,17 @@ if (serveMaikaDist) {
         return;
       }
       const p = req.path;
+      /**
+       * `/admin/` mezcla endpoints de API (`/admin/productos`…) con páginas del panel
+       * (`/admin/alta-rapida`, `/admin/analitica`…), que son rutas del SPA. Los navegadores
+       * siempre piden `text/html` al abrir una URL; las llamadas de la app van con
+       * `Accept: application/json`. Si es navegación HTML, cae al SPA; si no, a los routers.
+       */
+      const esNavegacionHtml = String(req.headers.accept ?? "").includes("text/html");
+      if (p.startsWith("/admin/") && esNavegacionHtml) {
+        res.sendFile(path.join(distDir, "index.html"));
+        return;
+      }
       if (
         p === "/health" ||
         p.startsWith("/auth/") ||
