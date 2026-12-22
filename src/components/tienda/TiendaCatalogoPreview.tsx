@@ -443,28 +443,6 @@ export default function TiendaCatalogoPreview() {
                   >
                     ▼
                   </span>
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute",
-                      left: 14,
-                      bottom: 12,
-                      padding: "5px 16px",
-                      borderRadius: 999,
-                      background: "rgba(0,0,0,0.62)",
-                      border: "1px solid rgba(212,175,55,0.65)",
-                      fontSize: 13,
-                      fontWeight: 600,
-                      letterSpacing: 0.4,
-                      color: THEME.goldMain
-                    }}
-                  >
-                    {seccion.unidad === "servicio"
-                      ? "Explorar servicios"
-                      : seccion.id === "cat-inciensos"
-                        ? "Explorar inciensos"
-                        : "Explorar productos"}
-                  </span>
                 </span>
               ) : (
                 <span
