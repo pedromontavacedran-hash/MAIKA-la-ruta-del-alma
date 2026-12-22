@@ -1,16 +1,10 @@
-import { CHECKOUT_CONFIG } from "../config/checkoutConfig";
 import "./ritualDelMes.css";
 
 /*
  * /ritual-del-mes — landing del ritual destacado de temporada.
- * Ahora: Ritual de Fin de Año (kit físico de la tienda, id 348, 14,50€).
- * La reserva se hace siempre por WhatsApp, como el resto de servicios.
+ * Ahora: Ritual de Fin de Año (kit físico de la tienda, id 348).
  * Contenido estático por diseño: la página la edita el equipo al cambiar de temporada.
  */
-
-const WHATSAPP_RITUAL = `https://wa.me/${CHECKOUT_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-  "Hola Maika, me interesa el Ritual de Fin de Año (14,50€). ¿Cómo puedo conseguirlo?"
-)}`;
 
 const INCLUYE = [
   {
@@ -68,21 +62,7 @@ export default function RitualDelMesPage() {
         </ul>
 
         <div className="ritual-temporada__compra">
-          <p className="ritual-temporada__precio">
-            14,50&nbsp;€ <span className="ritual-temporada__precio-nota">· unidades limitadas</span>
-          </p>
-          <a
-            href={WHATSAPP_RITUAL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="ritual-temporada__boton-whatsapp"
-          >
-            Reservar por WhatsApp
-          </a>
-          <p className="ritual-temporada__nota">
-            Pídelo con tiempo para tenerlo en casa antes de Nochevieja.
-            Te atiendo personalmente por WhatsApp y resolvemos cualquier duda.
-          </p>
+          <p className="ritual-temporada__precio">Próximamente</p>
         </div>
       </article>
     </div>
