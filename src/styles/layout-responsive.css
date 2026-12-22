@@ -198,8 +198,8 @@
   overscroll-behavior: auto;
   overscroll-behavior-y: auto;
   overflow-anchor: none;
-  scrollbar-width: auto;
-  -ms-overflow-style: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: auto;
 }
 

@@ -126,3 +126,15 @@ body {
 #maika-contenido:focus {
   outline: none;
 }
+
+/* Barras de scroll invisibles en toda la app: el scroll sigue funcionando con rueda,
+   tactil y arrastre, pero sin la barra visual (misma decision ya aplicada en suenos,
+   cuenta, limpieza y ritual del mes). */
+html {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}

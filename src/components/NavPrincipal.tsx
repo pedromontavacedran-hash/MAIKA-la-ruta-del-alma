@@ -763,18 +763,6 @@ export default function NavPrincipal({
           boxShadow: "0 8px 32px rgba(0,0,0,0.5)"
         }}
       >
-        <div style={{ display: "flex", justifyContent: "flex-end", width: "100%", marginBottom: 4, marginRight: -16 }}>
-          <button
-            type="button"
-            className="app-inicio-dropdown__close"
-            onClick={(e) => { e.stopPropagation(); setInicioMenuAbierto(false); }}
-            style={{ background: "none", border: "none", boxShadow: "none", outline: "none", color: "#fff", cursor: "pointer", padding: 8, display: "inline-flex", alignItems: "center", marginRight: -8 }}
-            aria-label="Cerrar menú"
-            title="Cerrar"
-          >
-            <span style={{ fontSize: "1.75rem", lineHeight: 1, display: "inline-flex" }}>{iconCerrar}</span>
-          </button>
-        </div>
         {TIENDA_PUBLICA && (
         <div style={{ marginBottom: 10 }}>
           <div style={{ display: "flex", gap: 6, marginBottom: 6, minWidth: 0, alignItems: "stretch" }}>
@@ -821,7 +809,19 @@ export default function NavPrincipal({
           </div>
         </div>
         )}
-        <div style={tituloSeccionMenu}>Tienda</div>
+        <div style={{ ...tituloSeccionMenu, display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", marginTop: 0 }}>
+          <span>Tienda</span>
+          <button
+            type="button"
+            className="app-inicio-dropdown__close"
+            onClick={(e) => { e.stopPropagation(); setInicioMenuAbierto(false); }}
+            style={{ background: "none", border: "none", boxShadow: "none", outline: "none", color: "rgba(229, 192, 123, 0.75)", cursor: "pointer", padding: 0, display: "inline-flex", alignItems: "center", lineHeight: 1 }}
+            aria-label="Cerrar menú"
+            title="Cerrar"
+          >
+            <span style={{ fontSize: "1.15rem", lineHeight: 1, display: "inline-flex" }}>{iconCerrar}</span>
+          </button>
+        </div>
         {TIENDA_PUBLICA && (<>
         <div style={{ marginBottom: 6 }}>
           <Link
