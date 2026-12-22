@@ -120,7 +120,15 @@ export default function AltaRapidaPage() {
       const dataUrl = await redimensionarImagenADataUrl(file);
       setFotoDataUrl(dataUrl);
     } catch {
-      notificarError(mostrarNotificacion, "❌ No se pudo leer la foto. Prueba con otra.");
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const tipo = file.type || ext || "desconocido";
+      const esHeic = ext === "heic" || ext === "heif" || file.type.includes("heic") || file.type.includes("heif");
+      notificarError(
+        mostrarNotificacion,
+        esHeic
+          ? "❌ Las fotos HEIC de iPhone no las entiende el navegador. En el iPhone: Ajustes → Cámara → Formatos → «Más compatible» para que salgan en JPG."
+          : `❌ No se pudo leer la foto (tipo: ${tipo}). Vale JPG, PNG o WebP — si la descargaste de internet, prueba con otra imagen.`
+      );
     } finally {
       setProcesandoFoto(false);
     }
