@@ -128,6 +128,21 @@ function postBeacon(endpoint: string, payload: Record<string, unknown>): void {
 export function registrarVistaAnalitica(pathname: string): void {
   try {
     if (typeof window === "undefined") return;
+    /*
+     * Activar la exclusión por URL: abrir cualquier página con `?no-contar`
+     * (p. ej. la portada `/?no-contar`) marca este navegador para no medirlo
+     * nunca más — pensado para los dispositivos de la dueña/equipo, que si no
+     * inflan las cifras con sus propias visitas. El parámetro se retira de la
+     * URL para que no quede en historial ni al compartir el enlace.
+     */
+    if (/(?:\?|&)no-?contar(?:=|&|$)/i.test(window.location.search)) {
+      try {
+        localStorage.setItem(KEY_EXCLUIDA, "1");
+      } catch {
+        /* sin localStorage no hay exclusión persistente */
+      }
+      window.history.replaceState(null, "", pathname || "/");
+    }
     if (visitaExcluida(pathname)) {
       entradaPendiente = false;
       salidaEnviada = true;
