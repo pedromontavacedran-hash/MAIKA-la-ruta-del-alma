@@ -181,6 +181,62 @@ export function HomeHeroRoute({
         <HeroRedesEnlaces />
       </section>
       {portalTiendaActivo ? <div className="portal-tienda-overlay" aria-hidden="true" /> : null}
+      <section
+        aria-label="Presentación de MAIKA Rutas del Alma"
+        style={{
+          maxWidth: 720,
+          margin: "0 auto",
+          padding: "48px 24px 64px",
+          textAlign: "center"
+        }}
+      >
+        <h1
+          style={{
+            color: "var(--gold-main, #d4af37)",
+            fontSize: "clamp(1.5rem, 3.5vw, 2.1rem)",
+            fontWeight: 600,
+            letterSpacing: "0.04em",
+            margin: "0 0 18px"
+          }}
+        >
+          MAIKA · Rutas del Alma
+        </h1>
+        <p style={{ color: "rgba(245, 235, 210, 0.88)", fontSize: 16, lineHeight: 1.75, margin: "0 0 14px" }}>
+          Tienda online de bienestar espiritual: inciensos naturales, sales y productos para la
+          limpieza energética y la armonía de tu espacio. También encontrarás Tarot Evolutivo,
+          interpretación simbólica de sueños, horóscopos y las tradiciones del alma —la Cábala
+          y los 72 Nombres— explicadas con calma y sin prisa.
+        </p>
+        <p style={{ color: "rgba(245, 235, 210, 0.62)", fontSize: 14, lineHeight: 1.7, margin: "0 0 26px" }}>
+          Contenido de reflexión y acompañamiento personal, talleres y directos en nuestras redes.
+        </p>
+        <nav
+          aria-label="Secciones principales"
+          style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}
+        >
+          {[
+            { to: "/tienda", label: "Tienda" },
+            { to: "/servicios", label: "Servicios y Tarot" },
+            { to: "/rutas-del-alma", label: "Rutas del Alma" },
+            { to: "/articulos", label: "Artículos" }
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              style={{
+                color: "var(--gold-main, #d4af37)",
+                border: "1px solid rgba(212, 175, 55, 0.45)",
+                borderRadius: 999,
+                padding: "8px 20px",
+                fontSize: 14,
+                textDecoration: "none"
+              }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      </section>
     </>
   );
 }
