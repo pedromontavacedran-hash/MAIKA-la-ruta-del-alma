@@ -14,19 +14,9 @@ const WHATSAPP_RITUAL = `https://wa.me/${CHECKOUT_CONFIG.whatsappNumber}?text=${
 
 const INCLUYE = [
   {
-    icono: "🌾",
-    titulo: "Lentejas de la abundancia",
-    texto: "el símbolo clásico de Nochevieja para que nunca falte en tu mesa ni en tu año."
-  },
-  {
-    icono: "🍚",
-    titulo: "Arroz de la prosperidad",
-    texto: "tradición de prosperidad y buen augurio para el ciclo que comienza."
-  },
-  {
-    icono: "🕯️",
-    titulo: "Vela blanca con llave simbólica",
-    texto: "para abrir caminos: la enciendes con tu intención puesta en el año nuevo."
+    icono: "🌿",
+    titulo: "Contenido del kit",
+    texto: "arroz, lentejas, vela blanca y otros ingredientes."
   },
   {
     icono: "🎁",
