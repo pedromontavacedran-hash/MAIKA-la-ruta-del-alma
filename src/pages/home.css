@@ -212,6 +212,15 @@ body.inicio-no-scroll {
     padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
     gap: 0;
+    /*
+     * La home ya no es solo el hero: hay contenido real debajo (presentación SEO).
+     * El scrollport `.app-shell__routes-grow` es flex-column de altura fija = viewport;
+     * con flex-shrink por defecto (1) el hero se aplastaba para "caber" en pantalla
+     * (min-height: 0 se lo permite) y la imagen se desbordaba sobre el texto.
+     * flex-shrink: 0 → el hero conserva su altura natural y el exceso se resuelve
+     * con scroll, como en cualquier otra página.
+     */
+    flex-shrink: 0;
   }
 
   .hero-section__visual {

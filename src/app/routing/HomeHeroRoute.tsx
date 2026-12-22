@@ -187,7 +187,12 @@ export function HomeHeroRoute({
           maxWidth: 720,
           margin: "0 auto",
           padding: "48px 24px 64px",
-          textAlign: "center"
+          textAlign: "center",
+          /* Misma razón que el `flex-shrink: 0` del hero en home.css: dentro del scrollport
+             flex-column de altura fija, esta sección también debe conservar su altura
+             natural — si se aplasta, su contenido se desborda y solapa. El exceso
+             vertical se resuelve con scroll. */
+          flexShrink: 0
         }}
       >
         <h1

@@ -835,7 +835,7 @@ export default function NavPrincipal({
               fontWeight: location.pathname === PATH_BY_PAGINA.ritualDelMes ? 700 : itemMenuInicio.fontWeight
             }}
           >
-            {iconMenuMarcador}Ritual del mes
+            {iconMenuMarcador}Ritual de Fin de Año
           </Link>
         </div>
         <div style={{ marginBottom: 6 }}>

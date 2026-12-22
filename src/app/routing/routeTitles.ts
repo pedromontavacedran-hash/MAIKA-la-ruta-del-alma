@@ -10,7 +10,7 @@ const TITULO_POR_RUTA: Record<string, string> = {
   "/servicios/tarot-evolutivo": "Tarot Evolutivo · MAIKA",
   "/servicios/limpieza-energetica": "Limpieza Energética · MAIKA",
   "/servicios/ritual-personalizado": "Ritual Personalizado · MAIKA",
-  "/ritual-del-mes": "Ritual del Mes · MAIKA",
+  "/ritual-del-mes": "Ritual de Fin de Año · MAIKA",
   "/suenos": "Interpretación de Sueños · MAIKA",
   "/sueno-premium": "Lectura Premium · MAIKA",
   "/horoscopos": "Horóscopos · MAIKA",
@@ -49,6 +49,8 @@ const DESCRIPCION_POR_DEFECTO =
 
 /** Meta description por ruta; el resto usa la descripción global de index.html. */
 const DESCRIPCION_POR_RUTA: Record<string, string> = {
+  "/ritual-del-mes":
+    "Ritual de Fin de Año de MAIKA: kit con lentejas de la abundancia, arroz de la prosperidad y vela blanca con llave simbólica para cerrar el año y abrir caminos en Nochevieja. Reserva por WhatsApp.",
   "/rutas-del-alma":
     "Rutas del Alma de MAIKA: un espacio de conocimiento y reflexión espiritual — tradiciones, símbolos y caminos del alma, explicados con calma.",
   "/rutas-del-alma/cabala":
