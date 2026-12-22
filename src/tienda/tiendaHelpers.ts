@@ -118,7 +118,7 @@ export const categoriasPorDefecto: CategoriaEntrada[] = [
   { id: "inciensos", nombre: "inciensos" },
   { id: "figuras", nombre: "figuras" },
   { id: "kits", nombre: "Colecciones" },
-  { id: "joyas", nombre: "joyería del alma" }
+  { id: "joyas", nombre: "Bisutería del Alma" }
 ];
 
 export type ImagenLightbox = { src: string; alt: string; /** Pie de foto opcional (p. ej. nombre + descripción en el preview). */ pie?: string };

@@ -1912,5 +1912,17 @@
     "nombreEstilo": "normal",
     "subcategoriaId": "renovacion",
     "proximamente": true
+  },
+  {
+    "id": 349,
+    "categoria": "joyas",
+    "nombre": "Anillo TEST visual",
+    "precio": 9.9,
+    "stock": 2,
+    "imagen": "/joyas-349.jpg",
+    "descripcion": "",
+    "activo": false,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro"
   }
 ]

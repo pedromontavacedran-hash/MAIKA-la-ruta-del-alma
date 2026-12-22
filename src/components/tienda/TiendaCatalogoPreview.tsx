@@ -26,7 +26,8 @@ const IDS_OCULTOS_PREVIEW = new Set<number>([303]);
 const CABECERA_SECCION: Record<string, string> = {
   servicios: "/tienda/cabecera-servicios.webp",
   inciensos: "/tienda/cabecera-inciensos.webp",
-  kits: "/tienda/cabecera-colecciones.webp"
+  kits: "/tienda/cabecera-colecciones.webp",
+  joyas: "/tienda/cabecera-bisuteria.webp"
 };
 
 const catalogoInicialPlano: Producto[] = [
