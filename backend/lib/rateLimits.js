@@ -35,7 +35,7 @@ function recienDesbloqueado(req) {
 
 export const adminLoginRateLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit: 3,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
