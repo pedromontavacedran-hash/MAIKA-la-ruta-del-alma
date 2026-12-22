@@ -10,6 +10,7 @@ import {
 import {
   AdminMainRoute,
   AdminSugerenciasPage,
+  AltaRapidaPage,
   AnaliticaPage,
   ConfigMetricasPage,
   ContabilidadPage,
@@ -405,6 +406,12 @@ export function AdminRoutes(p: AdminRoutesProps) {
     <Route
       path="/admin/analitica"
       element={p.accesoAdmin ? <Suspense fallback={fallbackAdmin}>{bloqueLayoutContenido(<AnaliticaPage />)}</Suspense> : <Navigate to="/" replace />}
+    />
+
+    {/* ALTA RÁPIDA DE JOYERÍA (formulario simplificado móvil) */}
+    <Route
+      path="/admin/alta-rapida"
+      element={<Suspense fallback={fallbackAdmin}>{bloqueLayoutContenido(<AltaRapidaPage />)}</Suspense>}
     />
     </>
   );

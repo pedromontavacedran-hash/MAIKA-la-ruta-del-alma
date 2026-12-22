@@ -454,4 +454,5 @@ export type Pagina =
   | "nuevaCategoria"
   | "adminSugerencias"
   | "adminAnalitica"
+  | "altaRapida"
   | "articulos";

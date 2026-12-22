@@ -1,0 +1,246 @@
+/* Alta rápida de joyería — móvil primero, dedos grandes, cero líos. Misma estética oscuro/dorado del admin. */
+
+.alta-rapida {
+  max-width: 520px;
+  margin: 10px auto 0;
+  padding: 12px 14px 20px;
+  color: rgba(255, 255, 255, 0.92);
+  box-sizing: border-box;
+  /* Tarjeta violeta profundo con presencia — contrasta con el negro del fondo sin pelear con el dorado */
+  background: linear-gradient(165deg, #2c1f4e 0%, #231844 55%, #1a1230 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  border-radius: 16px;
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(120, 88, 190, 0.22);
+}
+
+.alta-rapida__titulo {
+  color: #d4af37;
+  font-size: 18px;
+  margin: 8px 0 2px;
+  text-align: center;
+}
+
+.alta-rapida__subtitulo {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+
+.alta-rapida__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 11px;
+}
+
+.alta-rapida__label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #d4af37;
+}
+
+.alta-rapida__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  font-size: 15.5px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  outline: none;
+}
+
+.alta-rapida__input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+}
+
+/* --- Foto --- */
+
+.alta-rapida__input-foto {
+  display: none;
+}
+
+.alta-rapida__foto-zona {
+  width: 100%;
+  min-height: 58px;
+  border: 2px dashed rgba(212, 175, 55, 0.55);
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.07);
+  color: #d4af37;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.alta-rapida__foto-zona:active {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.alta-rapida__foto-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.alta-rapida__foto-preview {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.alta-rapida__foto-cambiar {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: transparent;
+  color: #d4af37;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* --- Botones de opción (tipo/acabado) --- */
+
+.alta-rapida__botones-opcion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.alta-rapida__opcion {
+  flex: 1 1 40%;
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 7px 6px;
+}
+
+.alta-rapida__opcion--activa {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.22);
+  color: #f4e3a1;
+  box-shadow: 0 0 0 1px #d4af37;
+}
+
+/* --- Fila de números --- */
+
+.alta-rapida__fila-numeros {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.alta-rapida__fila-numeros .alta-rapida__campo {
+  margin-bottom: 6px;
+}
+
+.alta-rapida__fila-numeros .alta-rapida__label {
+  font-size: 11.5px;
+}
+
+.alta-rapida__fila-numeros .alta-rapida__input {
+  padding: 8px 8px;
+  font-size: 15px;
+}
+
+@media (max-width: 380px) {
+  .alta-rapida__fila-numeros {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Margen --- */
+
+.alta-rapida__margen {
+  text-align: center;
+  font-size: 13.5px;
+  color: #9fd8a0;
+  margin: 0 0 10px;
+}
+
+.alta-rapida__margen--negativo {
+  color: #ff9d9d;
+}
+
+/* --- Acciones --- */
+
+.alta-rapida__boton-principal {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d4af37, #b8942a);
+  color: #1a1207;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.alta-rapida__boton-principal:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.alta-rapida__boton-secundario {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+  background: transparent;
+  color: #d4af37;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+/* --- Pantalla de éxito --- */
+
+.alta-rapida__exito {
+  text-align: center;
+  padding: 32px 8px;
+}
+
+.alta-rapida__exito-icono {
+  font-size: 52px;
+  margin-bottom: 10px;
+}
+
+.alta-rapida__exito-titulo {
+  color: #d4af37;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.alta-rapida__exito-texto {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14.5px;
+  margin: 0 0 26px;
+}
+
+/* --- Login en página (móvil, sin huevo de pascua de 5 clics) --- */
+
+.alta-rapida__login {
+  padding-top: 48px;
+}
+
+.alta-rapida__error-clave {
+  color: #ff9d9d;
+  font-size: 14px;
+  text-align: center;
+  margin: -6px 0 14px;
+}

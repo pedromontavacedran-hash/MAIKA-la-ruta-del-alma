@@ -335,6 +335,12 @@ export function AdminMainRoute(p: AdminMainRouteProps) {
                 >
                   🛠️ Edición de productos
                 </button>
+                <button
+                  className="admin-submenu-item admin-submenu-item--button"
+                  onClick={() => setPagina("altaRapida")}
+                >
+                  ⚡ Alta rápida de joyería
+                </button>
                 <details className="admin-submenu-group">
                   <summary
                     className="admin-submenu-item"

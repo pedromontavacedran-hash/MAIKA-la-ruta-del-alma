@@ -139,6 +139,9 @@ export function useMaikaAdmin(p: UseMaikaAdminInput) {
 
   useEffect(() => {
     if (!locationPathname.startsWith("/admin")) return;
+    // El alta rápida de joyería está diseñada para móvil (la usa la persona que
+    // fotografía las piezas con el teléfono): exenta del bloqueo solo-escritorio.
+    if (locationPathname.startsWith("/admin/alta-rapida")) return;
     if (!esAdminPermitidoEnEsteCliente()) {
       navigate("/", { replace: true });
     }

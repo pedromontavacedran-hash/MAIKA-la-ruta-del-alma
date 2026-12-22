@@ -83,6 +83,9 @@ export const ConfigMetricasPage = lazy(loadConfigMetricasPage);
 export const loadAnaliticaPage = () => import("../../pages/admin/AnaliticaPage");
 export const AnaliticaPage = lazy(loadAnaliticaPage);
 
+export const loadAltaRapidaPage = () => import("../../pages/admin/AltaRapidaPage");
+export const AltaRapidaPage = lazy(loadAltaRapidaPage);
+
 /* ---------------- Artículos ---------------- */
 export const loadArticulosPage = () => import("../../pages/ArticulosPage");
 export const ArticulosPage = lazy(loadArticulosPage);

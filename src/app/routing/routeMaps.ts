@@ -34,6 +34,7 @@ export const PATH_BY_PAGINA: Record<Pagina, string> = {
   nuevaCategoria: "/admin/nueva-categoria",
   adminSugerencias: "/admin/sugerencias",
   adminAnalitica: "/admin/analitica",
+  altaRapida: "/admin/alta-rapida",
   articulos: "/articulos"
 };
 
@@ -78,6 +79,7 @@ export const PAGINA_BY_PATH: Record<string, Pagina> = {
   "/admin/nueva-categoria": "nuevaCategoria",
   "/admin/sugerencias": "adminSugerencias",
   "/admin/analitica": "adminAnalitica",
+  "/admin/alta-rapida": "altaRapida",
   "/articulos": "articulos",
   "/admin/diseno-web": "admin",
   "/admin/diseno-web/imagen": "admin",
