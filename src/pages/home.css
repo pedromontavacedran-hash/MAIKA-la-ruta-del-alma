@@ -1,20 +1,24 @@
 /* Módulo extraído de App.css (líneas 1654–2149). Hero / inicio */
 
 /*
- * Inicio (hero + CTA "Explorar tienda"): nunca debe desplazarse, ni en móvil ni en escritorio
- * (ver `useEffect` que pone/quita `inicio-no-scroll` en AppRoutes.tsx).
- * Escritorio: `.app-shell__routes-grow` es el scroll real de toda la app (ver layout-shell.css) y
- * es un contenedor distinto de html/body, así que el `overflow:hidden` de abajo no lo cubre.
+ * Inicio: la portada es una pantalla fija sin scroll en móvil y escritorio —
+ * solo el hero (mandala + CTA + iconos). Bajo el hero existe contenido de
+ * presentación en el DOM pensado para indexación (Google lo lee igual), pero
+ * decidimos no mostrarlo a visitantes: el scrollport va bloqueado en la home
+ * y ese contenido queda por debajo, recortado e inalcanzable.
+ * El scroll real de la app vive en `.app-shell__routes-grow` (ver layout-shell.css);
+ * el `overflow:hidden` de html/body es refuerzo, no el mecanismo principal.
+ * IMPORTANTE junto a esto: hero y sección llevan `flex-shrink: 0` — si se
+ * aplastaran para "caber" en el viewport fijo, la imagen se desbordaría
+ * sobre el texto (fue el bug del collage en móvil).
  */
 html.inicio-no-scroll,
 body.inicio-no-scroll {
   overflow: hidden !important;
 }
 
-@media (min-width: 769px) {
-  html.inicio-no-scroll .app-shell__routes-grow {
-    overflow-y: hidden !important;
-  }
+html.inicio-no-scroll .app-shell__routes-grow {
+  overflow-y: hidden !important;
 }
 
 /* ========== Hero section ========== */
@@ -203,7 +207,7 @@ body.inicio-no-scroll {
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    min-height: 0;
+    min-height: 100svh;
     height: auto;
     aspect-ratio: unset;
     max-height: none;
@@ -213,12 +217,14 @@ body.inicio-no-scroll {
     box-sizing: border-box;
     gap: 0;
     /*
-     * La home ya no es solo el hero: hay contenido real debajo (presentación SEO).
-     * El scrollport `.app-shell__routes-grow` es flex-column de altura fija = viewport;
-     * con flex-shrink por defecto (1) el hero se aplastaba para "caber" en pantalla
-     * (min-height: 0 se lo permite) y la imagen se desbordaba sobre el texto.
-     * flex-shrink: 0 → el hero conserva su altura natural y el exceso se resuelve
-     * con scroll, como en cualquier otra página.
+     * flex-shrink: 0 + min-height: 100svh — dos piezas del mismo diseño:
+     * la home es pantalla fija sin scroll (scrollport bloqueado arriba) y el
+     * hero debe cubrirla entera para que el contenido SEO posterior quede
+     * siempre por debajo del borde, recortado e invisible. Sin flex-shrink: 0
+     * el hero se aplastaba para "caber" junto al texto y la imagen se
+     * desbordaba sobre él (bug del collage); sin el min-height el hero era
+     * más bajo que la pantalla y el texto asomaba por el hueco restante.
+     * El sobrante vertical (si lo hay) es aire bajo la fila de iconos.
      */
     flex-shrink: 0;
   }
