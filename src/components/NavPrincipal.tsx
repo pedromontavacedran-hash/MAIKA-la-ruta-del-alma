@@ -810,7 +810,7 @@ export default function NavPrincipal({
         </div>
         )}
         <div style={{ ...tituloSeccionMenu, display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", marginTop: 0 }}>
-          <span>Tienda</span>
+          <span style={{ color: "inherit" }}>Tienda</span>
           <button
             type="button"
             className="app-inicio-dropdown__close"

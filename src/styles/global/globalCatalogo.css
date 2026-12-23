@@ -20,7 +20,7 @@
   padding: clamp(22px, 3.2vw, 30px) clamp(16px, 2.6vw, 26px) clamp(24px, 3.5vw, 32px) !important;
   border-radius: 22px !important;
   border: 1px solid rgba(232, 210, 150, 0.42) !important;
-  background: linear-gradient(168deg, rgba(32, 22, 52, 0.96) 0%, rgba(14, 11, 24, 0.92) 52%, rgba(22, 16, 40, 0.94) 100%) !important;
+  background: linear-gradient(168deg, rgba(10, 9, 13, 0.97) 0%, rgba(6, 5, 9, 0.94) 52%, rgba(10, 8, 13, 0.96) 100%) !important;
   box-shadow:
     0 0 42px rgba(232, 210, 150, 0.14),
     0 0 72px rgba(100, 70, 160, 0.14),

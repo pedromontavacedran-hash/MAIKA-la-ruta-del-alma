@@ -12,7 +12,6 @@ const SUBCATEGORIAS_KEY = "subcategoriasCatalogo";
 /** Semilla real de "Joyería del alma" (categoriaId "joyas"), pedida explícitamente. */
 const SUBCATEGORIAS_DEFAULT: SubcategoriaEntrada[] = [
   { id: "collares", categoriaId: "joyas", nombre: "Collares" },
-  { id: "colgantes-amuletos", categoriaId: "joyas", nombre: "Colgantes y Amuletos" },
   { id: "pulseras", categoriaId: "joyas", nombre: "Pulseras" },
   { id: "anillos", categoriaId: "joyas", nombre: "Anillos" },
   { id: "pendientes", categoriaId: "joyas", nombre: "Pendientes" }
@@ -37,9 +36,6 @@ function normalizarSubcategoriasCatalogo(raw: unknown): SubcategoriaEntrada[] {
         : null
     )
     .filter((s): s is SubcategoriaEntrada => s !== null);
-  for (const seed of SUBCATEGORIAS_DEFAULT) {
-    if (!list.some((s) => s.id === seed.id && s.categoriaId === seed.categoriaId)) list.push(seed);
-  }
   return list;
 }
 

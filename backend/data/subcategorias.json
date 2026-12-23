@@ -15,29 +15,10 @@
     "nombre": "Amuletos"
   },
   {
-    "id": "collares",
-    "categoriaId": "joyas",
-    "nombre": "Collares"
-  },
-  {
-    "id": "colgantes-amuletos",
-    "categoriaId": "joyas",
-    "nombre": "Colgantes y Amuletos"
-  },
-  {
-    "id": "pulseras",
-    "categoriaId": "joyas",
-    "nombre": "Pulseras"
-  },
-  {
     "id": "anillos",
     "categoriaId": "joyas",
-    "nombre": "Anillos"
-  },
-  {
-    "id": "pendientes",
-    "categoriaId": "joyas",
-    "nombre": "Pendientes"
+    "nombre": "Anillos",
+    "imagen": "/tienda/cabecera-anillos.webp"
   },
   {
     "id": "ullas-organico",
@@ -92,5 +73,23 @@
     "categoriaId": "inciensos",
     "nombre": "BANJARA",
     "imagen": "/tienda/inciensos/banjara/portada-banner.jpg"
+  },
+  {
+    "id": "collares",
+    "categoriaId": "joyas",
+    "nombre": "Collares",
+    "imagen": "/tienda/cabecera-collares.webp"
+  },
+  {
+    "id": "pulseras",
+    "categoriaId": "joyas",
+    "nombre": "Pulseras",
+    "imagen": "/tienda/cabecera-pulseras.webp"
+  },
+  {
+    "id": "pendientes",
+    "categoriaId": "joyas",
+    "nombre": "Pendientes",
+    "imagen": "/tienda/cabecera-pendientes.webp"
   }
 ]

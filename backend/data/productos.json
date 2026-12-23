@@ -27,7 +27,7 @@
     "stock": 5,
     "imagen": "/tienda/joyas/pulseras/brazalete-infinito-303.jpg",
     "descripcion": "",
-    "activo": true,
+    "activo": false,
     "nombreTamano": 22,
     "nombreColor": "#ffffff",
     "nombreEstilo": "normal",
@@ -1922,6 +1922,165 @@
     "imagen": "/joyas-349.jpg",
     "descripcion": "",
     "activo": false,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro"
+  },
+  {
+    "id": 350,
+    "categoria": "joyas",
+    "nombre": "Anillo galeria TEST",
+    "precio": 4.5,
+    "stock": 1,
+    "imagen": "/joyas-350.jpg",
+    "descripcion": "",
+    "activo": false,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 351,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol esmeralda",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-esmeralda-350.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 352,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol negro",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-negro-351.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 353,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con flor de amatistas",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-flor-de-amatistas-352.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 354,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con flor de rubíes",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-flor-de-rubies-353.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 355,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol de zafiros azules",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-de-zafiros-azules-354.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 356,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol de zafiros azules II",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-de-zafiros-azules-ii-355.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 357,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol de gemas brillantes",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-de-gemas-brillantes-356.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 358,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con trébol de gemas oscuras",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-trebol-de-gemas-oscuras-357.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro",
+    "imagenes": [
+      "/tienda/joyas/anillos/trasera-trebol.jpg"
+    ]
+  },
+  {
+    "id": 359,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con flores y turquesa",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-flores-y-turquesa-358.jpg",
+    "descripcion": "",
+    "activo": true,
+    "subcategoriaId": "anillos",
+    "acabadoJoya": "oro"
+  },
+  {
+    "id": 360,
+    "categoria": "joyas",
+    "nombre": "Anillo dorado con turquesa azul",
+    "precio": 4.5,
+    "stock": 9,
+    "imagen": "/tienda/joyas/anillos/anillo-dorado-con-turquesa-azul-359.jpg",
+    "descripcion": "",
+    "activo": true,
     "subcategoriaId": "anillos",
     "acabadoJoya": "oro"
   }

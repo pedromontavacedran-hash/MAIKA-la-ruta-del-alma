@@ -129,6 +129,8 @@ categoriasRouter.post("/admin/subcategorias", usuariosAccessMiddleware, async (r
   }
   const nueva = { id, categoriaId, nombre };
   if (padre) nueva.padreSubcategoriaId = padre.id;
+  const imagen = await guardarImagenSiEsDataUrl(req.body?.imagen, categoriaId, id, "portada");
+  if (imagen) nueva.imagen = imagen;
   const siguiente = [...list, nueva];
   await writeSubcategorias(siguiente);
   await crearCarpetaSubcategoria(categoriaId, id);
@@ -160,6 +162,15 @@ categoriasRouter.put("/admin/subcategorias/:id", usuariosAccessMiddleware, async
     actualizada.padreSubcategoriaId = padre.id;
   } else {
     delete actualizada.padreSubcategoriaId;
+  }
+  if (req.body?.imagen !== undefined) {
+    const entrada = String(req.body.imagen || "").trim();
+    const imagen = entrada ? await guardarImagenSiEsDataUrl(entrada, actual.categoriaId, id, "portada") : undefined;
+    if (imagen) {
+      actualizada.imagen = imagen;
+    } else {
+      delete actualizada.imagen;
+    }
   }
   const siguiente = list.map((s) => (s.id === id ? actualizada : s));
   await writeSubcategorias(siguiente);

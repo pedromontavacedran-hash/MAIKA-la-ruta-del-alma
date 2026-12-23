@@ -25,8 +25,6 @@ export const TIENDA_THUMB_IMG: CSSProperties = {
 export const TIENDA_CATEG_THUMB_WRAP: CSSProperties = {
   marginBottom: 12,
   width: "100%",
-  aspectRatio: "1 / 1",
-  maxHeight: 148,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -116,7 +114,6 @@ export function nombreProductoToImagen(nombre: string): string {
 export const categoriasPorDefecto: CategoriaEntrada[] = [
   { id: "velas", nombre: "velas" },
   { id: "inciensos", nombre: "inciensos" },
-  { id: "figuras", nombre: "figuras" },
   { id: "kits", nombre: "Colecciones" },
   { id: "joyas", nombre: "Bisutería del Alma" }
 ];

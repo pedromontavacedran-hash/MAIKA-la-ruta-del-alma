@@ -1,22 +1,22 @@
 [
   {
     "id": "velas",
-    "nombre": "velas"
+    "nombre": "velas",
+    "imagen": "/tienda/cabecera-velas-v5.webp"
   },
   {
     "id": "inciensos",
-    "nombre": "inciensos"
-  },
-  {
-    "id": "figuras",
-    "nombre": "figuras"
+    "nombre": "inciensos",
+    "imagen": "/tienda/cabecera-inciensos.webp"
   },
   {
     "id": "kits",
-    "nombre": "Colecciones"
+    "nombre": "colecciones",
+    "imagen": "/tienda/cabecera-colecciones.webp"
   },
   {
     "id": "joyas",
-    "nombre": "Bisutería del Alma"
+    "nombre": "bisutería del alma",
+    "imagen": "/tienda/cabecera-bisuteria.webp"
   }
 ]

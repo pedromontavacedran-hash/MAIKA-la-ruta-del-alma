@@ -1,13 +1,11 @@
 ﻿import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import type { Producto } from "./App";
-import { INTENCIONES_OPCIONES } from "./types";
 import type { SubcategoriaEntrada, Pedido } from "./types";
 import BotonCerrar from "./components/BotonCerrar";
 import { THEME } from "./config";
 import {
   TIENDA_THUMB_WRAP,
   TIENDA_THUMB_IMG,
-  TIENDA_CATEG_THUMB_WRAP,
   animarProductoAlCarrito as animarProductoAlCarritoDom,
   calcularMasVendidos,
   categoriasPorDefecto,
@@ -104,7 +102,6 @@ export default function Tienda({
   const subcategoriasCategoriaActual = mostrarCategoria
     ? subcategoriasCatalogo.filter((s) => s.categoriaId === mostrarCategoria)
     : [];
-  const [filtroIntencion, setFiltroIntencion] = useState<string>("");
   /** Estado único del buscador: lo alimenta el input de la tienda y `busquedaInicial` (menú). */
   const [busqueda, setBusqueda] = useState("");
   const [filtroCatResultados, setFiltroCatResultados] = useState("");
@@ -366,7 +363,7 @@ export default function Tienda({
             gap: 24,
           }}
         >
-          {mostrarCategoria !== "inciensos" && (
+          {!["inciensos", "joyas"].includes(mostrarCategoria) && (
             <div
               onClick={() => setSubcategoriaAbierta("__todas__")}
               style={{
@@ -395,28 +392,19 @@ export default function Tienda({
                 <div
                   key={sub.id}
                   onClick={() => setSubcategoriaAbierta(sub.id)}
-                  style={{
-                    cursor: "pointer",
-                    background: fondoServicios,
-                    borderRadius: 20,
-                    overflow: "hidden",
-                    border: `2px solid ${THEME.goldMain}`,
-                    textAlign: "center",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "stretch"
-                  }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={sub.nombre}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSubcategoriaAbierta(sub.id); } }}
+                  style={{ cursor: "pointer", borderRadius: 12 }}
                 >
                   <img
                     src={sub.imagen}
-                    alt=""
+                    alt={sub.nombre}
                     loading="lazy"
                     decoding="async"
-                    style={{ width: "100%", height: 150, objectFit: "cover", display: "block" }}
+                    style={{ width: "100%", height: "auto", borderRadius: 12, display: "block" }}
                   />
-                  <div style={{ padding: "16px 20px 22px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", flexGrow: 1 }}>
-                    <h3 style={{ color: THEME.goldMain, margin: 0, lineHeight: "1.4em" }}>{sub.nombre}</h3>
-                  </div>
                 </div>
               );
             }
@@ -469,10 +457,7 @@ export default function Tienda({
         : filtrarPorSubcategoria
           ? productosCatBase.filter((p) => p.subcategoriaId === subcategoriaAbierta)
           : productosCatBase;
-    const permiteFiltroIntencion = mostrarCategoria !== "inciensos";
-    const productos = permiteFiltroIntencion && filtroIntencion
-      ? productosCat.filter((p) => p.intencion === filtroIntencion)
-      : productosCat;
+    const productos = productosCat;
     const entrada = categoriasCatalogo.find((c) => c.id === mostrarCategoria);
     const subcategoriaActivaId = matchPadreTodas || subcategoriaAbierta || undefined;
     const subcategoriaEntrada = filtrarPorSubcategoria || matchPadreTodas
@@ -557,7 +542,6 @@ export default function Tienda({
               onClick={() => {
                 if (!subcategoriaAbierta) {
                   setMostrarCategoria(null);
-                  setFiltroIntencion("");
                   return;
                 }
                 if (subcategoriaAbierta.startsWith("__todas__:")) {
@@ -570,40 +554,12 @@ export default function Tienda({
                   return;
                 }
                 setMostrarCategoria(null);
-                setFiltroIntencion("");
               }}
               ariaLabel={subcategoriaAbierta ? (subcategoriaAbierta.startsWith("__todas__:") ? "Volver a subcategorías" : "Volver a categorías") : "Volver a categorías"}
               title={subcategoriaAbierta ? (subcategoriaAbierta.startsWith("__todas__:") ? "Volver a subcategorías" : "Volver a categorías") : "Volver a categorías"}
             />
           </div>
         </header>
-
-        {permiteFiltroIntencion && (
-          <div style={{ marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span style={{ color: THEME.goldMain, fontSize: 14 }}>Filtrar por intención:</span>
-            <select
-              value={filtroIntencion}
-              onChange={(e) => setFiltroIntencion(e.target.value)}
-              style={{
-                padding: "8px 12px",
-                borderRadius: 10,
-                border: `2px solid ${THEME.goldMain}`,
-                background: THEME.bg,
-                color: "white",
-                fontSize: 14,
-                minWidth: 180
-              }}
-            >
-              <option value="">Todas</option>
-              {INTENCIONES_OPCIONES.filter((o) => o.value).map((opt) => (
-                <option key={opt.value} value={opt.value}>{opt.label}</option>
-              ))}
-            </select>
-            {filtroIntencion && (
-              <span style={{ color: "rgba(255,255,255,0.8)", fontSize: 13 }}>{productos.length} productos</span>
-            )}
-          </div>
-        )}
 
         <div
           className="tienda-grid-principal"
@@ -1113,70 +1069,41 @@ export default function Tienda({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))",
           gap: 30,
         }}
       >
         {categoriasCatalogo.map((categoria) => {
-          const productosCat = getProductosForCategoria(categoria.id, velas, inciensos, figuras, kits, joyas);
           const nombreDisplay = categoria.nombre.charAt(0).toUpperCase() + categoria.nombre.slice(1);
+          const entrar = () => {
+            setSubcategoriaAbierta(null);
+            setMostrarCategoria(categoria.id);
+          };
           return (
             <div
               key={categoria.id}
-              onClick={() => {
-                setSubcategoriaAbierta(null);
-                setMostrarCategoria(categoria.id);
-              }}
-              style={{
-                cursor: "pointer",
-                background: fondoServicios,
-                borderRadius: 20,
-                padding: 30,
-                border: `2px solid ${THEME.goldMain}`,
-                textAlign: "center",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center"
-              }}
+              onClick={entrar}
+              role="button"
+              tabIndex={0}
+              aria-label={nombreDisplay}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); entrar(); } }}
+              style={{ cursor: "pointer", borderRadius: 12 }}
             >
-              <div style={TIENDA_CATEG_THUMB_WRAP}>
-                <img
-                  src={categoria.imagen || `/${categoria.id}.jpg`}
-                  alt={nombreDisplay}
-                  width={400}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => { e.stopPropagation(); setLightboxImagen({ src: categoria.imagen || `/${categoria.id}.jpg`, alt: nombreDisplay }); }}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setLightboxImagen({ src: categoria.imagen || `/${categoria.id}.jpg`, alt: nombreDisplay }); } }}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    borderRadius: 12,
-                    border: "1px solid rgba(212,175,55,0.5)",
-                    cursor: "pointer",
-                  }}
-                  onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="%231b1745"/><text x="200" y="200" font-size="80" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
-                />
-              </div>
-              <h2 style={{ color: THEME.goldMain, margin: "0 0 6px", minHeight: "2.8em", lineHeight: "1.4em" }}>{getEmoji(categoria.id)} {nombreDisplay}</h2>
-              <p style={{ color: "white", margin: 0, marginTop: "auto" }}>{productosCat.length} productos</p>
-              <div
+              <img
+                src={categoria.imagen || `/${categoria.id}.jpg`}
+                alt={nombreDisplay}
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
                 style={{
-                  background: THEME.goldMain,
-                  color: "#1b1745",
-                  padding: "8px 20px",
-                  borderRadius: 20,
-                  fontWeight: "bold",
-                  display: "inline-block",
-                  marginTop: 10
+                  width: "100%",
+                  height: "auto",
+                  borderRadius: 12,
+                  display: "block"
                 }}
-              >
-                Ver todas →
-              </div>
+                onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="%231b1745"/><text x="200" y="200" font-size="80" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
+              />
             </div>
           );
         })}

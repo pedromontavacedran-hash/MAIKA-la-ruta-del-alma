@@ -66,11 +66,8 @@ export function useCategorias() {
       const desdeApi = await fetchCategoriasTienda();
       if (cancelled || !desdeApi || desdeApi.length === 0) return;
       const apiNormalizado = normalizarCategoriasCatalogo(desdeApi);
-      /** Fusionar, no sobrescribir: no perder categorías creadas en este navegador antes de que el backend las conociera. */
-      setCategoriasCatalogo((prevLocal) => {
-        const extra = prevLocal.filter((local) => !apiNormalizado.some((c) => c.id === local.id));
-        return [...apiNormalizado, ...extra];
-      });
+      /** El backend es la fuente de verdad: si una categoría se elimina en el panel, debe desaparecer también del caché local. */
+      setCategoriasCatalogo(apiNormalizado);
     })();
     return () => {
       cancelled = true;
