@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import BotonCerrar from "../components/BotonCerrar";
 import { THEME } from "../config";
 import type { Producto } from "../App";
@@ -37,6 +38,10 @@ export function DetalleProductoGenerico({
   lightboxImagen,
   onCerrarLightbox
 }: DetalleProductoGenericoProps) {
+  const extras = (producto.imagenes ?? []).filter((s): s is string => typeof s === "string" && s.length > 0);
+  const galeriaSrcs = [imgSrc, ...extras.filter((s) => s !== imgSrc)];
+  const [imgActiva, setImgActiva] = useState<string>(imgSrc);
+  useEffect(() => { setImgActiva(imgSrc); }, [imgSrc, producto.id]);
   return (
     <>
     {/* Cruz fija al viewport: único control de «volver»; visible también al hacer scroll por la ficha */}
@@ -64,41 +69,76 @@ export function DetalleProductoGenerico({
           boxSizing: "border-box"
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 320, position: "relative" }}>
-          <img
-            src={imgSrc}
-            alt={producto.nombre}
-            width={600}
-            height={600}
-            decoding="async"
-            role="button"
-            tabIndex={0}
-            onClick={() => onAbrirLightbox(imgSrc, producto.nombre)}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAbrirLightbox(imgSrc, producto.nombre); } }}
-            style={{ width: "100%", maxHeight: 480, objectFit: "contain", borderRadius: 16, background: "white", border: `1px solid ${THEME.goldMain}`, cursor: "zoom-in" }}
-            onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="%231b1745"/><text x="300" y="300" font-size="100" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
-          />
-          <span
-            aria-hidden
-            style={{
-              position: "absolute",
-              bottom: 12,
-              right: 12,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 38,
-              height: 38,
-              borderRadius: "50%",
-              background: "rgba(0,0,0,0.55)",
-              color: THEME.goldMain,
-              fontSize: 20,
-              pointerEvents: "none",
-              border: `1px solid ${THEME.goldMain}`
-            }}
-          >
-            🔍
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: 320, position: "relative", gap: 10 }}>
+          <div style={{ position: "relative", width: "100%" }}>
+            <img
+              src={imgActiva}
+              alt={producto.nombre}
+              width={600}
+              height={600}
+              decoding="async"
+              role="button"
+              tabIndex={0}
+              onClick={() => onAbrirLightbox(imgActiva, producto.nombre)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAbrirLightbox(imgActiva, producto.nombre); } }}
+              style={{ width: "100%", maxHeight: 480, objectFit: "contain", borderRadius: 16, background: "white", border: `1px solid ${THEME.goldMain}`, cursor: "zoom-in" }}
+              onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="%231b1745"/><text x="300" y="300" font-size="100" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
+            />
+            <span
+              aria-hidden
+              style={{
+                position: "absolute",
+                bottom: 12,
+                right: 12,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 38,
+                height: 38,
+                borderRadius: "50%",
+                background: "rgba(0,0,0,0.55)",
+                color: THEME.goldMain,
+                fontSize: 20,
+                pointerEvents: "none",
+                border: `1px solid ${THEME.goldMain}`
+              }}
+            >
+              🔍
+            </span>
+          </div>
+          {galeriaSrcs.length > 1 ? (
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+              {galeriaSrcs.map((src) => {
+                const activa = src === imgActiva;
+                return (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setImgActiva(src)}
+                    aria-label={activa ? "Foto actual" : "Ver otra foto"}
+                    style={{
+                      padding: 0,
+                      borderRadius: 10,
+                      overflow: "hidden",
+                      cursor: "pointer",
+                      border: activa ? `2px solid ${THEME.goldMain}` : "2px solid rgba(212,175,55,0.25)",
+                      background: "white",
+                      opacity: activa ? 1 : 0.75
+                    }}
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      style={{ display: "block", width: 64, height: 64, objectFit: "cover" }}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
