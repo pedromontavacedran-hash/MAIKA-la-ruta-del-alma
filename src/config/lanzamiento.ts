@@ -17,7 +17,7 @@
  * Nada se elimina: productos, servicios, carrito, checkout, pagos, backend
  * `/pedidos`, imágenes y lógica se conservan íntegros. Reactivar = `true`.
  */
-export const TIENDA_PUBLICA = false;
+export const TIENDA_PUBLICA = true;
 export const SERVICIOS_CONTRATABLES = false;
 export const CARrito_VISIBLE = true;
 
