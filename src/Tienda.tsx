@@ -342,7 +342,7 @@ export default function Tienda({
     const tituloCat = getEmoji(mostrarCategoria) + " " + nombreCat.charAt(0).toUpperCase() + nombreCat.slice(1);
     const subsRaiz = subcategoriasCategoriaActual.filter((s) => !s.padreSubcategoriaId);
     return (
-      <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: 40 }}>
+      <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "clamp(20px, 5vw, 40px) clamp(8px, 2.5vw, 40px)" }}>
         <header className="tienda-vista__cabecera-categoria">
           <div className="tienda-vista__cabecera-placeholder" aria-hidden />
           <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "2rem" }}>
@@ -475,7 +475,7 @@ export default function Tienda({
       : [];
     if (hijas.length > 0) {
       return (
-        <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: 40 }}>
+        <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "clamp(20px, 5vw, 40px) clamp(8px, 2.5vw, 40px)" }}>
           <header className="tienda-vista__cabecera-categoria">
             <div className="tienda-vista__cabecera-placeholder" aria-hidden />
             <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "2rem" }}>
@@ -527,7 +527,7 @@ export default function Tienda({
 
     return (
       <>
-      <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: 40 }}>
+      <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "clamp(20px, 5vw, 40px) clamp(8px, 2.5vw, 40px)" }}>
         <header className="tienda-vista__cabecera-categoria">
           <div className="tienda-vista__cabecera-placeholder" aria-hidden />
           <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "2rem" }}>

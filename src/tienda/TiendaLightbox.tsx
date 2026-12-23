@@ -13,8 +13,9 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
   const tieneGaleria = galeria.length > 1;
   const srcActual = activa && galeria.includes(activa) ? activa : imagen.src;
   // Reserva espacio para la cruz, el pie y las miniaturas: la imagen nunca empuja el texto fuera de pantalla.
-  const extraVertical = (tieneGaleria ? 96 : 0) + (imagen.pie ? 48 : 0);
-  const maxAltoImg = ampliar ? "85dvh" : `min(calc(100dvh - ${170 + extraVertical}px), 85dvh)`;
+  // 72 de padding del overlay + 48 de la cruz + ~24 de gaps + miniaturas/pie si los hay.
+  const extraVertical = (tieneGaleria ? 68 : 0) + (imagen.pie ? 44 : 0);
+  const maxAltoImg = `min(calc(100dvh - ${144 + extraVertical}px), 85dvh)`;
   return createPortal(
     <div
       className="tienda-lightbox-overlay"
@@ -48,7 +49,7 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
         alt={imagen.alt}
         decoding="async"
         onClick={(e) => e.stopPropagation()}
-        style={{ width: ampliar ? "min(1400px, 100%)" : undefined, height: ampliar ? "85dvh" : undefined, maxWidth: "100%", maxHeight: maxAltoImg, minHeight: 0, objectFit: "contain", borderRadius: 12 }}
+        style={{ width: ampliar ? "min(1400px, 100%)" : undefined, height: ampliar ? maxAltoImg : undefined, maxWidth: "100%", maxHeight: maxAltoImg, minHeight: 0, objectFit: "contain", borderRadius: 12 }}
       />
       {imagen.pie ? (
         <p onClick={(e) => e.stopPropagation()} style={{ color: "rgba(255,255,255,0.9)", fontSize: "1rem", margin: 0, textAlign: "center", flexShrink: 0, maxWidth: "min(680px, 90vw)", cursor: "default" }}>

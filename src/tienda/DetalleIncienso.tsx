@@ -58,10 +58,10 @@ export function DetalleIncienso({
     <>
     {/* Cruz fija al viewport: único control de «volver»; visible también al hacer scroll por la ficha */}
     <BotonCerrar anclaje="viewport-dcha" onClick={onVolver} ariaLabel="Volver a productos" title="Volver a productos" />
-    <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "40px 20px" }}>
+    <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "clamp(20px, 5vw, 40px) clamp(8px, 2.5vw, 40px)" }}>
       <header className="tienda-vista__cabecera-categoria">
         <div className="tienda-vista__cabecera-placeholder" aria-hidden />
-        <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "2rem" }}>
+        <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "clamp(1.35rem, 6vw, 2rem)" }}>
           {(categoriaDetalle?.nombre ?? "Inciensos").charAt(0).toUpperCase() + (categoriaDetalle?.nombre ?? "Inciensos").slice(1)}
         </h2>
         <div className="tienda-vista__cabecera-placeholder" aria-hidden />

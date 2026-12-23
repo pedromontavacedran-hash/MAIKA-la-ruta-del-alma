@@ -46,10 +46,10 @@ export function DetalleProductoGenerico({
     <>
     {/* Cruz fija al viewport: único control de «volver»; visible también al hacer scroll por la ficha */}
     <BotonCerrar anclaje="viewport-dcha" onClick={onVolver} ariaLabel="Volver a productos" title="Volver a productos" />
-    <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: 40 }}>
+    <div className="tienda-vista tienda-vista--categoria-abierta tienda-page-layout maika-anchor" style={{ padding: "clamp(20px, 5vw, 40px) clamp(8px, 2.5vw, 40px)" }}>
       <header className="tienda-vista__cabecera-categoria">
         <div className="tienda-vista__cabecera-placeholder" aria-hidden />
-        <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "2rem" }}>
+        <h2 className="tienda-vista__titulo-categoria" style={{ color: THEME.goldMain, fontSize: "clamp(1.35rem, 6vw, 2rem)" }}>
           Detalle del producto
         </h2>
         <div className="tienda-vista__cabecera-placeholder" aria-hidden />
@@ -61,8 +61,8 @@ export function DetalleProductoGenerico({
           margin: "0 auto",
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
-          gap: 32,
-          padding: 24,
+          gap: "clamp(14px, 4vw, 32px)",
+          padding: "clamp(12px, 3.5vw, 24px)",
           border: `2px solid ${THEME.goldMain}`,
           borderRadius: 20,
           background: THEME.bg,
@@ -81,7 +81,7 @@ export function DetalleProductoGenerico({
               tabIndex={0}
               onClick={() => onAbrirLightbox(imgActiva, producto.nombre, galeriaSrcs)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAbrirLightbox(imgActiva, producto.nombre, galeriaSrcs); } }}
-              style={{ width: "100%", maxHeight: 480, objectFit: "contain", borderRadius: 16, background: "white", border: `1px solid ${THEME.goldMain}`, cursor: "zoom-in" }}
+              style={{ width: "100%", height: "auto", maxHeight: 480, objectFit: "contain", borderRadius: 16, background: "white", border: `1px solid ${THEME.goldMain}`, cursor: "zoom-in" }}
               onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="%231b1745"/><text x="300" y="300" font-size="100" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
             />
             <span

@@ -52,7 +52,7 @@ export function bloqueLayoutContenidoAncho(children: ReactNode) {
 export function bloqueLayoutTienda(children: ReactNode) {
   return (
     <div className="page-top-spacing">
-      <div style={buildScreenStyle(1120, "20px", undefined, "40px")}>{children}</div>
+      <div style={buildScreenStyle(1120, "clamp(8px, 3vw, 20px)", undefined, "40px")}>{children}</div>
     </div>
   );
 }
