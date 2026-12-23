@@ -1,9 +1,20 @@
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import BotonCerrar from "../components/BotonCerrar";
 import type { ImagenLightbox } from "./tiendaHelpers";
 
+const gold = "#d4af37";
+
 export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: ImagenLightbox | null; onClose: () => void; ampliar?: boolean }) {
+  const [activa, setActiva] = useState<string | null>(imagen?.src ?? null);
+  useEffect(() => { setActiva(imagen?.src ?? null); }, [imagen?.src]);
   if (!imagen) return null;
+  const galeria = (imagen.galeria ?? []).filter((s) => typeof s === "string" && s.length > 0);
+  const tieneGaleria = galeria.length > 1;
+  const srcActual = activa && galeria.includes(activa) ? activa : imagen.src;
+  // Reserva espacio para la cruz, el pie y las miniaturas: la imagen nunca empuja el texto fuera de pantalla.
+  const extraVertical = (tieneGaleria ? 96 : 0) + (imagen.pie ? 48 : 0);
+  const maxAltoImg = ampliar ? "85dvh" : `min(calc(100dvh - ${170 + extraVertical}px), 85dvh)`;
   return createPortal(
     <div
       className="tienda-lightbox-overlay"
@@ -33,16 +44,45 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
         style={{ fontSize: 34, width: 48, height: 48 }}
       />
       <img
-        src={imagen.src}
+        src={srcActual}
         alt={imagen.alt}
         decoding="async"
         onClick={(e) => e.stopPropagation()}
-        style={{ width: ampliar ? "min(1400px, 100%)" : undefined, height: ampliar ? "85dvh" : undefined, maxWidth: "100%", maxHeight: "min(85dvh, calc(100dvh - 120px))", minHeight: 0, objectFit: "contain", borderRadius: 12 }}
+        style={{ width: ampliar ? "min(1400px, 100%)" : undefined, height: ampliar ? "85dvh" : undefined, maxWidth: "100%", maxHeight: maxAltoImg, minHeight: 0, objectFit: "contain", borderRadius: 12 }}
       />
       {imagen.pie ? (
         <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "1rem", margin: 0, textAlign: "center", flexShrink: 0, maxWidth: "min(680px, 90vw)" }}>
           {imagen.pie}
         </p>
+      ) : null}
+      {tieneGaleria ? (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", flexShrink: 0, cursor: "default" }}
+        >
+          {galeria.map((src) => {
+            const esActiva = src === srcActual;
+            return (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiva(src)}
+                aria-label={esActiva ? "Foto actual" : "Ver otra foto"}
+                style={{
+                  padding: 0,
+                  borderRadius: 8,
+                  overflow: "hidden",
+                  cursor: "pointer",
+                  border: esActiva ? `2px solid ${gold}` : "2px solid rgba(212,175,55,0.25)",
+                  background: "white",
+                  opacity: esActiva ? 1 : 0.75
+                }}
+              >
+                <img src={src} alt="" width={56} height={56} style={{ width: 56, height: 56, objectFit: "cover", display: "block" }} />
+              </button>
+            );
+          })}
+        </div>
       ) : null}
     </div>,
     document.body

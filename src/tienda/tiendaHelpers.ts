@@ -121,7 +121,7 @@ export const categoriasPorDefecto: CategoriaEntrada[] = [
   { id: "joyas", nombre: "Bisutería del Alma" }
 ];
 
-export type ImagenLightbox = { src: string; alt: string; /** Pie de foto opcional (p. ej. nombre + descripción en el preview). */ pie?: string };
+export type ImagenLightbox = { src: string; alt: string; /** Pie de foto opcional (p. ej. nombre + descripción en el preview). */ pie?: string; /** Galería opcional: miniaturas para alternar dentro del lightbox. */ galeria?: string[] };
 
 /** Imagen del producto: data:/http/ruta explícita, o derivada del nombre, o convención `/categoria-id.jpg`. */
 export function getProductImageSrc(prod: Producto): string {

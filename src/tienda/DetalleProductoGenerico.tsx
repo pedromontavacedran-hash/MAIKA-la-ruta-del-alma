@@ -17,7 +17,7 @@ export interface DetalleProductoGenericoProps {
   imgSrc: string;
   fichaTecnica: [string, string][];
   onVolver: () => void;
-  onAbrirLightbox: (src: string, alt: string) => void;
+  onAbrirLightbox: (src: string, alt: string, galeria?: string[]) => void;
   onAnadirAlCarrito: (producto: Producto) => void;
   lightboxImagen: ImagenLightbox | null;
   onCerrarLightbox: () => void;
@@ -79,8 +79,8 @@ export function DetalleProductoGenerico({
               decoding="async"
               role="button"
               tabIndex={0}
-              onClick={() => onAbrirLightbox(imgActiva, producto.nombre)}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAbrirLightbox(imgActiva, producto.nombre); } }}
+              onClick={() => onAbrirLightbox(imgActiva, producto.nombre, galeriaSrcs)}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onAbrirLightbox(imgActiva, producto.nombre, galeriaSrcs); } }}
               style={{ width: "100%", maxHeight: 480, objectFit: "contain", borderRadius: 16, background: "white", border: `1px solid ${THEME.goldMain}`, cursor: "zoom-in" }}
               onError={(e) => { (e.target as HTMLImageElement).src = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="%231b1745"/><text x="300" y="300" font-size="100" text-anchor="middle" dominant-baseline="central">📦</text></svg>')}`; }}
             />

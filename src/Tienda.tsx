@@ -140,7 +140,7 @@ export default function Tienda({
     setOrdenResultados("relevancia");
   }, []);
   const fondoServicios = THEME.bg;
-  const [lightboxImagen, setLightboxImagen] = useState<{ src: string; alt: string; pie?: string } | null>(null);
+  const [lightboxImagen, setLightboxImagen] = useState<{ src: string; alt: string; pie?: string; galeria?: string[] } | null>(null);
   const [productoDetalle, setProductoDetalle] = useState<Producto | null>(null);
   const [anadirCarritoOkKey, setAnadirCarritoOkKey] = useState<string | null>(null);
   const anadirCarritoOkTimeoutRef = useRef<number | null>(null);
@@ -310,7 +310,7 @@ export default function Tienda({
           recienAnadido={recienAnadido}
           imgSrc={getProductImageSrc(productoDetalle)}
           onVolver={() => setProductoDetalle(null)}
-          onAbrirLightbox={(src, alt) => setLightboxImagen({ src, alt, ...(productoDetalle.categoria === "joyas" ? { pie: "Acero inoxidable hipoalergénico" } : {}) })}
+          onAbrirLightbox={(src, alt, galeria?) => setLightboxImagen({ src, alt, ...(productoDetalle.categoria === "joyas" ? { pie: "Acero inoxidable hipoalergénico" } : {}), ...(galeria && galeria.length > 1 ? { galeria } : {}) })}
           onAnadirAlCarrito={intentarAnadirAlCarrito}
           lightboxImagen={lightboxImagen}
           onCerrarLightbox={cerrarLightbox}
@@ -330,7 +330,7 @@ export default function Tienda({
         imgSrc={getProductImageSrc(productoDetalle)}
         fichaTecnica={fichaTecnica}
         onVolver={() => setProductoDetalle(null)}
-        onAbrirLightbox={(src, alt) => setLightboxImagen({ src, alt, ...(productoDetalle.categoria === "joyas" ? { pie: "Acero inoxidable hipoalergénico" } : {}) })}
+        onAbrirLightbox={(src, alt, galeria?) => setLightboxImagen({ src, alt, ...(productoDetalle.categoria === "joyas" ? { pie: "Acero inoxidable hipoalergénico" } : {}), ...(galeria && galeria.length > 1 ? { galeria } : {}) })}
         onAnadirAlCarrito={intentarAnadirAlCarrito}
         lightboxImagen={lightboxImagen}
         onCerrarLightbox={cerrarLightbox}
