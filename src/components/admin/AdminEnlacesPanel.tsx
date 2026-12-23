@@ -82,7 +82,7 @@ export default function AdminEnlacesPanel({
   if (!enlaces) return null;
 
   return (
-    <div
+    <details
       style={{
         marginTop: 12,
         padding: 12,
@@ -91,7 +91,7 @@ export default function AdminEnlacesPanel({
         background: "rgba(198,168,90,0.08)"
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+      <summary style={{ cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
         <span style={{ color: "white", fontWeight: 700, fontSize: 14 }}>
           🔗 Enlaces de /enlaces (QR de tarjetas)
         </span>
@@ -99,11 +99,16 @@ export default function AdminEnlacesPanel({
           href="/enlaces"
           target="_blank"
           rel="noopener noreferrer"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.open("/enlaces", "_blank", "noopener,noreferrer");
+          }}
           style={{ color: THEME.goldMain, fontSize: 12, textDecoration: "none" }}
         >
           Abrir /enlaces ↗
         </a>
-      </div>
+      </summary>
       <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 12, margin: "8px 0 10px" }}>
         El orden de la lista es el orden de los botones. URL interna: <code style={{ color: THEME.goldMain }}>/tienda</code>.
         Externa: <code style={{ color: THEME.goldMain }}>https://…</code>. Desmarca «Visible» para ocultar sin borrar.
@@ -209,6 +214,6 @@ export default function AdminEnlacesPanel({
           {guardando ? "Guardando…" : "Guardar enlaces"}
         </button>
       </div>
-    </div>
+    </details>
   );
 }
