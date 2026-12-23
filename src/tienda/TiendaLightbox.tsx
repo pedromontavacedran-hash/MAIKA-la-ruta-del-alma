@@ -30,6 +30,7 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
         onClick={(e) => { e?.stopPropagation(); onClose(); }}
         ariaLabel="Cerrar"
         title="Cerrar"
+        style={{ fontSize: 34, width: 48, height: 48 }}
       />
       <img
         src={imagen.src}
@@ -43,9 +44,6 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
           {imagen.pie}
         </p>
       ) : null}
-      <p style={{ color: "rgba(255,255,255,0.7)", fontSize: "0.9rem", margin: 0, textAlign: "center", flexShrink: 0 }}>
-        Clic fuera o tecla Escape para cerrar
-      </p>
     </div>,
     document.body
   );
