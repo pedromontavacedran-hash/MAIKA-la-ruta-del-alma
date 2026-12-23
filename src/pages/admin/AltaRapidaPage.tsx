@@ -90,7 +90,7 @@ export default function AltaRapidaPage() {
     setEntrandoClave(true);
     setErrorClave("");
     try {
-      const ok = await ensureAdminPanelJwtInSession(claveInput, true);
+      const ok = await ensureAdminPanelJwtInSession(claveInput, true, { origen: "alta-rapida" });
       if (ok) {
         setAdminAuthorization(true);
         setAutorizada(true);

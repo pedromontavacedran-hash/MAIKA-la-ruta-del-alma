@@ -14,6 +14,7 @@ import {
   categoriasFile,
   subcategoriasFile,
   sugerenciasFile,
+  adminAccesosFile,
   CATEGORIAS_PRODUCTO,
   IDEMPOTENCIA_TTL_MS,
   IDEMPOTENCIA_PRUNE_INTERVAL_MS,
@@ -181,6 +182,25 @@ export async function writeSugerencias(sugerencias) {
   await ensureStorage();
   const list = Array.isArray(sugerencias) ? sugerencias : [];
   await fs.writeFile(sugerenciasFile, JSON.stringify(list, null, 2), "utf8");
+}
+
+/** Registro de accesos al panel admin: entradas y fallos (quién, cuándo, desde dónde). Tope 300. */
+export async function readAdminAccesos() {
+  await ensureStorage();
+  try {
+    const raw = await fs.readFile(adminAccesosFile, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function appendAdminAcceso(acceso) {
+  const list = await readAdminAccesos();
+  list.push(acceso);
+  if (list.length > 300) list.splice(0, list.length - 300);
+  await writeJsonFileAtomic(adminAccesosFile, list);
 }
 
 export async function readPedidos() {

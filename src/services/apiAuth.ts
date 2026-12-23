@@ -303,7 +303,7 @@ export function purgarMarcaAdminLocalSinCookie(): void {
  * Intercambia la clave escrita por el admin por una cookie httpOnly de sesión admin.
  */
 export async function ensureAdminPanelJwtInSession(
-  password: string, remember = false
+  password: string, remember = false, extras?: { nombre?: string; origen?: string }
 ): Promise<boolean> {
   lastAdminPanelLoginError = null;
   lastAdminPanelRateLimitResetAt = null;
@@ -314,11 +314,18 @@ export async function ensureAdminPanelJwtInSession(
     lastAdminPanelLoginError = "invalid";
     return false;
   }
+  const nombre = String(extras?.nombre || "").trim().slice(0, 40);
+  const origen = String(extras?.origen || "").trim().slice(0, 30);
   try {
     const res = await fetchMaikaApi(`${getApiBaseUrl()}/auth/admin-panel-token`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ password: passwordTrim, remember })
+      body: JSON.stringify({
+        password: passwordTrim,
+        remember,
+        ...(nombre ? { nombre } : {}),
+        ...(origen ? { origen } : {})
+      })
     });
     if (res.status === 429) {
       lastAdminPanelLoginError = "rate_limit";

@@ -80,6 +80,7 @@ export default function NavPrincipal({
   const [modalAdminAbierto, setModalAdminAbierto] = useState(false);
   const [sugerenciaModalAbierto, setSugerenciaModalAbierto] = useState(false);
   const [claveAdminInput, setClaveAdminInput] = useState("");
+  const [nombreAdminInput, setNombreAdminInput] = useState("");
   const [errorClaveAdmin, setErrorClaveAdmin] = useState(false);
   const [mensajeErrorClaveAdmin, setMensajeErrorClaveAdmin] = useState("Contraseña incorrecta");
   const [adminRateLimitBloqueado, setAdminRateLimitBloqueado] = useState(false);
@@ -206,13 +207,14 @@ export default function NavPrincipal({
 
   const solicitarAccesoAdmin = () => {
     setClaveAdminInput("");
+    setNombreAdminInput("");
     setErrorClaveAdmin(false);
     setMostrarClaveAdminNav(false);
     setModalAdminAbierto(true);
   };
 
   const confirmarAccesoAdmin = async () => {
-    const ok = await ensureAdminPanelJwtInSession(claveAdminInput);
+    const ok = await ensureAdminPanelJwtInSession(claveAdminInput, false, { nombre: nombreAdminInput, origen: "modal" });
     if (ok) {
       setAdminAuthorization();
       cerrarModalAdmin();
@@ -1073,6 +1075,8 @@ export default function NavPrincipal({
       <NavAdminModal
         claveAdminInput={claveAdminInput}
         setClaveAdminInput={setClaveAdminInput}
+        nombreAdminInput={nombreAdminInput}
+        setNombreAdminInput={setNombreAdminInput}
         mostrarClaveAdminNav={mostrarClaveAdminNav}
         setMostrarClaveAdminNav={setMostrarClaveAdminNav}
         errorClaveAdmin={errorClaveAdmin}

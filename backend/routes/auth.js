@@ -22,7 +22,7 @@ import {
   esEmailVerificable,
   emailCheckoutAutomaticoServidor
 } from "../lib/validacion.js";
-import { readUsuarios, updateUsuarios, readPedidos } from "../lib/storage.js";
+import { readUsuarios, updateUsuarios, readPedidos, readAdminAccesos, appendAdminAcceso } from "../lib/storage.js";
 import {
   signClientSessionJwt,
   setClientSessionCookie,
@@ -332,13 +332,36 @@ authRouter.post("/test-email", testEmailLimiter, async (_req, res) => {
   }
 });
 
+/** IP real del cliente detrás del proxy de Railway (X-Forwarded-For). */
+function ipCliente(req) {
+  const xff = req.headers["x-forwarded-for"];
+  const primera = Array.isArray(xff) ? xff[0] : xff;
+  return String(primera || "").split(",")[0].trim() || req.socket?.remoteAddress || "";
+}
+
+function registrarAccesoAdmin(req, ok) {
+  const nombre = String(req.body?.nombre ?? "").trim().slice(0, 40);
+  const origen = String(req.body?.origen ?? "").trim().slice(0, 30);
+  const entrada = {
+    ts: Date.now(),
+    ok: Boolean(ok),
+    ip: ipCliente(req),
+    ua: String(req.headers["user-agent"] || "").slice(0, 200),
+    ...(nombre ? { nombre } : {}),
+    ...(origen ? { origen } : {})
+  };
+  appendAdminAcceso(entrada).catch(() => {});
+}
+
 /** Crea cookie httpOnly de admin tras validar la clave del panel. */
 authRouter.post("/auth/admin-panel-token", adminLoginRateLimit, (req, res) => {
   const password = String(req.body?.password ?? "");
   if (!timingSafeEqualStrings(password, ADMIN_PANEL_PASSWORD)) {
+    registrarAccesoAdmin(req, false);
     res.status(401).json({ error: "No autorizado" });
     return;
   }
+  registrarAccesoAdmin(req, true);
   const remember = req.body?.remember === true;
   const maxAgeMs = remember
     ? ADMIN_COOKIE_REMEMBER_MAX_AGE_MS
@@ -399,6 +422,12 @@ authRouter.get("/auth/admin/session", (req, res) => {
 
 authRouter.get("/auth/admin/me", requireAdmin, (_req, res) => {
   res.json({ ok: true, user: { role: "admin" } });
+});
+
+/** Registro de accesos al panel: últimos 120 (más recientes primero). Solo admin. */
+authRouter.get("/admin/accesos", requireAdmin, async (_req, res) => {
+  const list = await readAdminAccesos();
+  res.json(list.slice(-120).reverse());
 });
 
 /**

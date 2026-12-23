@@ -81,6 +81,7 @@ export const categoriasFile = path.join(dataDir, "categorias.json");
 export const subcategoriasFile = path.join(dataDir, "subcategorias.json");
 /** Buzón de "Sugerir una mejora" del menú: escritura solo autenticada; lectura solo admin. */
 export const sugerenciasFile = path.join(dataDir, "sugerencias.json");
+export const adminAccesosFile = path.join(dataDir, "adminAccesos.json");
 /** Carpeta de imágenes de tienda dentro del repo (despliegue): semilla de la primera ejecución. */
 export const repoTiendaDir = path.join(BACKEND_DIR, "..", "public", "tienda");
 /** `public/tienda/<categoria>/[<subcategoria>/]` — fotos reales de producto, servidas por Vite en dev y bundleadas en build.

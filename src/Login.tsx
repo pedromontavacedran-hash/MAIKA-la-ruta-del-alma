@@ -8,6 +8,7 @@ import { setAdminAuthorization } from "./utils/adminAuth";
 
 export default function Login({ onLogin }: { onLogin: () => void }) {
   const [clave, setClave] = useState("");
+  const [nombre, setNombre] = useState("");
   const [recordar, setRecordar] = useState(false);
   const [enviando, setEnviando] = useState(false);
 
@@ -15,7 +16,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
     if (enviando) return;
     setEnviando(true);
     try {
-      if (await ensureAdminPanelJwtInSession(clave, recordar)) {
+      if (await ensureAdminPanelJwtInSession(clave, recordar, { nombre, origen: "login" })) {
         setAdminAuthorization(recordar);
         onLogin();
       } else {
@@ -62,6 +63,19 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
           tabIndex={-1}
           style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
         />
+
+        <input
+          type="text"
+          name="maika-admin-nombre"
+          autoComplete="off"
+          placeholder="¿Quién eres? (opcional)"
+          value={nombre}
+          onChange={(e) => setNombre(e.target.value)}
+          maxLength={40}
+          style={{ padding: "10px", marginTop: "10px" }}
+        />
+
+        <br />
 
         <input
           type="password"

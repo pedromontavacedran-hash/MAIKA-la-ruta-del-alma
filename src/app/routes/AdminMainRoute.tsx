@@ -5,6 +5,7 @@ import AdminPanelShell from "../../components/admin/AdminPanelShell";
 import AdminCampanaPackPanel from "../../components/admin/AdminCampanaPackPanel";
 import AdminWebEstadoToggle from "../../components/admin/AdminWebEstadoToggle";
 import AdminEnlacesPanel from "../../components/admin/AdminEnlacesPanel";
+import AdminAccesosPanel from "../../components/admin/AdminAccesosPanel";
 import { AdminLecturaPantallaPanel } from "../../components/admin/AdminLecturaPantallaPanel";
 import AdminMetricasPanel from "../../components/admin/AdminMetricasPanel";
 import {
@@ -286,6 +287,11 @@ export function AdminMainRoute(p: AdminMainRouteProps) {
               <AdminWebEstadoToggle mostrarNotificacion={mostrarNotificacion} />
               <AdminEnlacesPanel mostrarNotificacion={mostrarNotificacion} />
             </div>
+              </section>
+              ) : null}
+              {!pantallaLimpiaDisenoWebApartado ? (
+              <section className="admin-section admin-card admin-panel-bloque">
+                <AdminAccesosPanel />
               </section>
               ) : null}
               <section className="admin-section admin-card admin-panel-bloque">

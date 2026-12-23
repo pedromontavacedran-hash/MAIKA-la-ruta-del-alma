@@ -3,6 +3,8 @@ import { THEME } from "../../config";
 export interface NavAdminModalProps {
   claveAdminInput: string;
   setClaveAdminInput: (v: string) => void;
+  nombreAdminInput: string;
+  setNombreAdminInput: (v: string) => void;
   mostrarClaveAdminNav: boolean;
   setMostrarClaveAdminNav: (fn: (v: boolean) => boolean) => void;
   errorClaveAdmin: boolean;
@@ -19,6 +21,8 @@ export interface NavAdminModalProps {
 export default function NavAdminModal({
   claveAdminInput,
   setClaveAdminInput,
+  nombreAdminInput,
+  setNombreAdminInput,
   mostrarClaveAdminNav,
   setMostrarClaveAdminNav,
   errorClaveAdmin,
@@ -80,6 +84,25 @@ export default function NavAdminModal({
           ×
         </button>
         <h3 style={{ margin: "0 0 12px", color: THEME.goldMain, textAlign: "center" }}>Acceso admin</h3>
+        <input
+          type="text"
+          placeholder="¿Quién eres? (opcional)"
+          value={nombreAdminInput}
+          onChange={(e) => setNombreAdminInput(e.target.value)}
+          disabled={adminRateLimitBloqueado}
+          autoComplete="off"
+          maxLength={40}
+          style={{
+            width: "100%",
+            padding: "10px 12px",
+            marginBottom: 10,
+            borderRadius: 10,
+            border: `2px solid ${THEME.goldMain}`,
+            background: "transparent",
+            color: "white",
+            boxSizing: "border-box"
+          }}
+        />
         <div style={{ position: "relative" }}>
           <input
             type={mostrarClaveAdminNav ? "text" : "password"}
