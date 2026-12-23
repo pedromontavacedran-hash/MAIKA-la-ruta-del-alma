@@ -51,7 +51,7 @@ export function TiendaLightbox({ imagen, onClose, ampliar = false }: { imagen: I
         style={{ width: ampliar ? "min(1400px, 100%)" : undefined, height: ampliar ? "85dvh" : undefined, maxWidth: "100%", maxHeight: maxAltoImg, minHeight: 0, objectFit: "contain", borderRadius: 12 }}
       />
       {imagen.pie ? (
-        <p style={{ color: "rgba(255,255,255,0.9)", fontSize: "1rem", margin: 0, textAlign: "center", flexShrink: 0, maxWidth: "min(680px, 90vw)" }}>
+        <p onClick={(e) => e.stopPropagation()} style={{ color: "rgba(255,255,255,0.9)", fontSize: "1rem", margin: 0, textAlign: "center", flexShrink: 0, maxWidth: "min(680px, 90vw)", cursor: "default" }}>
           {imagen.pie}
         </p>
       ) : null}
