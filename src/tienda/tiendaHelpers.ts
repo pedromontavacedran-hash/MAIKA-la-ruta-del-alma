@@ -187,6 +187,7 @@ export function ordenarProductos(productos: Producto[], orden: OrdenProductos): 
 export function construirFichaTecnica(pd: Producto): [string, string][] {
   return [
     ["Marca", pd.marca],
+    ["Material", pd.categoria === "joyas" ? "Acero inoxidable hipoalergénico" : undefined],
     ["Aroma", pd.aroma],
     ["Formato", pd.formato],
     ["Peso", pd.peso],
