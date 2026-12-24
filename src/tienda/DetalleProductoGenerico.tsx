@@ -60,7 +60,7 @@ export function DetalleProductoGenerico({
           width: "min(920px, 100%)",
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))",
           gap: "clamp(14px, 4vw, 32px)",
           padding: "clamp(12px, 3.5vw, 24px)",
           border: `2px solid ${THEME.goldMain}`,
